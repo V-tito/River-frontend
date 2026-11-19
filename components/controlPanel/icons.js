@@ -16,9 +16,21 @@ const icons = {
 			error: TumblerError,
 			disabled: TumblerNoSurvey,
 		},
+		default: {
+			on: TumblerOn,
+			off: TumblerOff,
+			error: TumblerError,
+			disabled: TumblerNoSurvey,
+		},
 	},
 	getter: {
 		lamp: {
+			on: LampOn,
+			off: LampOff,
+			error: LampError,
+			disabled: LampNoSurvey,
+		},
+		default: {
 			on: LampOn,
 			off: LampOff,
 			error: LampError,

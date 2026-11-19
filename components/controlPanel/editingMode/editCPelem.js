@@ -68,6 +68,11 @@ function EditCPelem({ data, index, specs, setSpecs, style, remove }) {
 			? data[specs.signal.parentGroup]?.outputs
 			: data[specs.signal.parentGroup]?.inputs;
 	const groups = Object.keys(data);
+	const icon =
+		specs?.type && style?.icon
+			? (icons[specs.type][style.icon] ?? icons[specs.type].default)
+			: null;
+	console.debug('icon', icon);
 	if (!('signal' in specs)) return <p>Загрузка</p>;
 	return (
 		<div
@@ -81,24 +86,22 @@ function EditCPelem({ data, index, specs, setSpecs, style, remove }) {
 				className={styles.closeButton}
 				style={{ width: style.width / 4, height: style.height / 4 }}
 			></CloseButton>
-			<Image
-				src={
-					specs.default_
-						? icons[specs.type][style.icon].on
-						: icons[specs.type][style.icon].off
-				}
-				className={styles.icon}
-				alt="elem's off"
-				onClick={
-					specs.type == 'setter'
-						? e => {
-								setSpecs('default_', prev => {
-									return Number(!prev);
-								});
-							}
-						: e => {}
-				}
-			></Image>
+			{icon && (
+				<Image
+					src={specs.default_ ? icon.on : icon.off}
+					className={styles.icon}
+					alt="elem's off"
+					onClick={
+						specs.type == 'setter'
+							? e => {
+									setSpecs('default_', prev => {
+										return Number(!prev);
+									});
+								}
+							: e => {}
+					}
+				></Image>
+			)}
 			{menuVisibility && (
 				<Menu groups={groups} sigs={sigs} setSpecs={setSpecs} specs={specs} />
 			)}

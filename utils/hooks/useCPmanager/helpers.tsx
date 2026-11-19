@@ -37,7 +37,7 @@ export const convertEntry = (entry: entryGen) => {
 				if (key in defaults.style)
 					res.style[key] = defaults.style[key as keyof typeof defaults.style];
 		} else {
-			if (typeof entry.icon == 'string') res.style.icon = entry.icon;
+			if (entry.icon) res.style.icon = String(entry.icon);
 			if (
 				typeof entry.position == 'object' &&
 				validateCoordinates(entry.position)

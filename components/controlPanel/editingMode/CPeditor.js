@@ -8,6 +8,7 @@ import RenameCPmodal from './renameCPmodal';
 import NewCPbutton from './newCPbutton';
 import SaveButton from './saveButton';
 import SetCPSize from './setCPSize';
+import SetElementSize from './setElementSize';
 import SetCPBackground from './setCPBackground';
 import { Upload, Download } from '@deemlol/next-icons';
 import { useCPManager } from '../../../utils/hooks/useCPmanager/useCPmanager';
@@ -250,4 +251,13 @@ export default function CPeditor({ envName, setPollingError }) {
 			</div>
 		</div>
 	);
+	/*<SetElementSize
+	defauult={56}
+	reset_={val => {
+		CPs?.[currentConfName]?.content.map((entry, index) => {
+			console.debug('reset vqal', val);
+			alterEntryField(index, 'width', val);
+		});
+	}}
+/>*/
 }

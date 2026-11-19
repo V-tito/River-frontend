@@ -1,4 +1,7 @@
-export default function SetElementSize({ defauult, reset }) {
+import { useEffect, useState } from 'react';
+import styles from '../controlPanel.module.css';
+import { useForm } from 'react-hook-form';
+export default function SetElementSize({ defauult, reset_ }) {
 	const { reset, resetDefaultValues, register } = useForm({
 		defaultValues: { side: defauult },
 	});
@@ -9,11 +12,11 @@ export default function SetElementSize({ defauult, reset }) {
 	return (
 		<div className={styles.setsize}>
 			<label>
-				Размер
+				Размер элементов
 				<input
 					type="number"
 					{...register('side')}
-					onChange={e => reset(e.target.value)}
+					onChange={e => reset_(Number(e.target.value))}
 				/>
 			</label>
 		</div>

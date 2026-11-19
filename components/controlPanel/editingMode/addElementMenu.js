@@ -18,28 +18,30 @@ function AddElementMenu() {
 				return (
 					<div key={i}>
 						{Object.keys(icons[type_]).map((icon, index) => {
-							console.debug('in map2, type_', type_);
-							const { ref } = useDraggable({
-								id: icon,
-								type: 'addmenu',
-								data: { style: { icon: icon }, type: type_ },
-								plugins: [
-									Feedback.configure({
-										feedback: 'clone',
-										dropAnimation: null,
-									}),
-								],
-							});
-							const src = icons[type_][icon].off;
-							return (
-								<Image
-									ref={ref}
-									src={src}
-									alt={type_}
-									key={i + '_' + index}
-									width={56}
-								/>
-							);
+							if (icon != 'default') {
+								console.debug('in map2, type_', type_);
+								const { ref } = useDraggable({
+									id: icon,
+									type: 'addmenu',
+									data: { style: { icon: icon }, type: type_ },
+									plugins: [
+										Feedback.configure({
+											feedback: 'clone',
+											dropAnimation: null,
+										}),
+									],
+								});
+								const src = icons[type_][icon].off;
+								return (
+									<Image
+										ref={ref}
+										src={src}
+										alt={type_}
+										key={i + '_' + index}
+										width={56}
+									/>
+								);
+							}
 						})}
 					</div>
 				);

@@ -7,7 +7,11 @@ function StyledGrid({ noConf, style, envName, children }) {
 	const resetback = async backname => {
 		let back;
 		if (backname) {
-			back = await getBackground(envName, backname);
+			try {
+				back = await getBackground(envName, backname);
+			} catch (err) {
+				back = null;
+			}
 		}
 		setBack(back ? 'url(' + back + ')' : '');
 	};
@@ -24,13 +28,24 @@ function StyledGrid({ noConf, style, envName, children }) {
 		);
 	};
 	useEffect(() => {
-		resetback(style.background);
-	}, [style.background]);
+		console.debug('triggered resetback effect');
+		if (style?.background) resetback(style.background);
+		else setBack('');
+	}, [style]);
 	useEffect(() => {
-		resetDimensions(style.width, style.height);
-	}, [style.width, style.height]);
+		console.debug('triggered resetdims effect');
+		if (style?.width && style?.height)
+			resetDimensions(style.width, style.height);
+	}, [style?.width, style?.height]);
 	useEffect(() => {
-		if (noConf) setStyl({ background: null, width: 100, height: 100 });
+		if (noConf) {
+			setBack(null);
+			setDims({
+				width: 500,
+				height: 500,
+				backgroundSize: 500 + 'px ' + 500 + 'px',
+			});
+		}
 	}, [noConf]);
 
 	return (
