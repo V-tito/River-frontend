@@ -2,7 +2,7 @@ import React, { useContext } from 'react';
 import styles from '../commandBar.module.css';
 import inputStyles from '@/styles/inputStyles.module.css';
 //hooks,contexts,helpers
-import { CommandBarHelpers } from '@/utils/hooks/command/commandBarHelpers';
+import { CommandBarHelpers } from '@/lib/hooks/command/commandBarHelpers';
 import { BarContext } from '../DBVaultContextProvider';
 
 const { isSetter } = CommandBarHelpers;

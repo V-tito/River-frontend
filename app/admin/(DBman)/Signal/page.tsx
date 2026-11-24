@@ -5,7 +5,7 @@ import DataView from '../_components/dataView';
 import { useGlobal } from '@/app/GlobalState';
 import headerStyles from '@/styles/headerStyles.module.css';
 import FoldableGroupHeader from './_components/foldableGroupHeader';
-import { fetchGroupsAndBoards } from '@/utils/api_wrap/dataProcessingHelpers/getHelpers';
+import { fetchGroupsAndBoards } from '@/lib/api_wrap/dataProcessingHelpers/getHelpers';
 import FormContextProvider from '../_components/forms/formContext';
 import preprocessPrototype from './_utils/preprocessPrototype';
 interface MyDataType {

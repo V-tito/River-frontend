@@ -1,9 +1,9 @@
-import type { Command } from '@/utils/hooks/command/command';
+import type { Command } from '@/lib/hooks/command/command';
 import { EditorTab } from '../editorTabHooks/utils';
 import {
 	CommandAction,
 	commandTypeCheckers,
-} from '@/utils/hooks/command/command';
+} from '@/lib/hooks/command/command';
 function hasEmptyFields(command: Command) {
 	console.debug('command in hasEmptyFields', command);
 	let res = command.action == CommandAction.none;

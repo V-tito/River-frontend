@@ -4,7 +4,7 @@ import React, { useContext } from 'react';
 import inputStyles from '@/styles/inputStyles.module.css';
 import styles from '../commandBar.module.css';
 //hooks & contexts
-import { CommandBarHelpers } from '@/utils/hooks/command/commandBarHelpers';
+import { CommandBarHelpers } from '@/lib/hooks/command/commandBarHelpers';
 import { BarContext } from '../DBVaultContextProvider';
 
 const { translateFields } = CommandBarHelpers;

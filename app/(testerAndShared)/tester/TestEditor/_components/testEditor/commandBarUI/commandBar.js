@@ -12,8 +12,8 @@ import { DBVaultContext } from './DBVaultContextProvider.js';
 import { ErrorIDsContext } from '../editorTabs.js';
 import { MouseContext } from '../../mouseContext.js';
 //hooks
-import { useCommandHooks } from '@/utils/hooks/editorTabHooks/useCommandHooks';
-import { CommandBarHelpers } from '@/utils/hooks/command/commandBarHelpers';
+import { useCommandHooks } from '@/lib/hooks/editorTabHooks/useCommandHooks';
+import { CommandBarHelpers } from '@/lib/hooks/command/commandBarHelpers';
 import fields from './fields/index.js';
 import { EnvContext } from '../contexts/envContext.js';
 import { EditBlockContext } from '../contexts/editBlockContext.js';

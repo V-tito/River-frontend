@@ -4,7 +4,7 @@ import Modal from '../../../../_components/inlineModal';
 import styles from './stateButton.module.css';
 import PropTypes from 'prop-types';
 import { useGlobal } from '../../../../GlobalState';
-import { setSignalState, getSignalState } from '@/utils/api_wrap/protocol';
+import { setSignalState, getSignalState } from '@/lib/api_wrap/protocol';
 const StateButton = ({ sig, group }) => {
 	const { currentWS } = useGlobal();
 	const [error, setError] = useState(null);

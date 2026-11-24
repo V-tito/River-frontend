@@ -7,8 +7,8 @@ import {
 	validateCoordinates,
 	CoordKeys,
 	defaultSide,
-} from '@/utils/interfaces/CPtypes';
-import { MinimalSignal } from '@/utils/interfaces/minimalSignal';
+} from '@/lib/interfaces/CPtypes';
+import { MinimalSignal } from '@/lib/interfaces/minimalSignal';
 
 export function useCPStyleManager(
 	currentConfName: string | undefined,

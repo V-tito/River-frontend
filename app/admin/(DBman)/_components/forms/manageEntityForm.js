@@ -9,7 +9,7 @@ import PropTypes from 'prop-types';
 import {
 	postHelper,
 	patchHelper,
-} from '@/utils/api_wrap/dataProcessingHelpers/postPatchHelpers';
+} from '@/lib/api_wrap/dataProcessingHelpers/postPatchHelpers';
 import formContext from './formContext';
 import fields from './fields';
 

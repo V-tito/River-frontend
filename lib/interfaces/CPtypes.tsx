@@ -1,7 +1,7 @@
 import {
 	MinimalSignal,
 	ValidateMinimalSignal,
-} from '@/utils/interfaces/minimalSignal';
+} from '@/lib/interfaces/minimalSignal';
 export interface Coordinates {
 	x: number;
 	y: number;

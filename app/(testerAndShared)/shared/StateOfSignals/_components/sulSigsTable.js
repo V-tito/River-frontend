@@ -3,7 +3,7 @@ import SulSigIndicator from './SulSigIndicator';
 import React, { useState, useEffect } from 'react';
 import { useGlobal } from '../../../../GlobalState';
 import PropTypes from 'prop-types';
-import { getSignalState } from '@/utils/api_wrap/protocol';
+import { getSignalState } from '@/lib/api_wrap/protocol';
 const SulSigsTable = ({ data, group = null }) => {
 	const { currentWS } = useGlobal();
 	const [allStates, setAllStates] = useState({});

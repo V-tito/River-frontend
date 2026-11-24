@@ -3,7 +3,7 @@ import styles from './modal.module.css';
 import Modal from '../../../_components/inlineModal';
 import PropTypes from 'prop-types';
 import buttonStyles from '@/styles/buttonStyles.module.css';
-import { deleteEntity } from '@/utils/api_wrap/configAPI';
+import { deleteEntity } from '@/lib/api_wrap/configAPI';
 import { useGlobal } from '../../../GlobalState';
 import PopupControlled from '@/app/_components/popups/popupControlled';
 /**

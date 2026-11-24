@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { netError } from '@/utils/api_wrap/netError';
+import { netError } from '@/lib/api_wrap/netError';
 import { Loader } from '@deemlol/next-icons';
 import { FileMosaic, FileInputButton } from '@files-ui/react';
 import Image from 'next/image';
@@ -12,7 +12,7 @@ import {
 	postImage,
 	getBackground,
 	getBackgroundsList,
-} from '@/utils/api_wrap/fileAPI';
+} from '@/lib/api_wrap/fileAPI';
 import InlineModal from '@/components/modals/inlineModal';
 import FlexMenuButton from '@/components/templateComponents/buttons/flexMenuButton';
 export default function SetCPBackground({ currentBack, setBack, envName }) {

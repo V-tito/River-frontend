@@ -5,10 +5,10 @@ import buttonStyles from '@/styles/buttonStyles.module.css';
 import headerStyles from '@/styles/headerStyles.module.css';
 import Modal from '../../../_components/inlineModal';
 import './popup.css';
-import { netError } from '@/utils/api_wrap/netError';
+import { netError } from '@/lib/api_wrap/netError';
 import { Trash } from '@deemlol/next-icons';
 import PropTypes from 'prop-types';
-import { deleteFile } from '@/utils/api_wrap/fileAPI';
+import { deleteFile } from '@/lib/api_wrap/fileAPI';
 const ConfirmFileDeleteModal = ({
 	envName,
 	fileCategory,

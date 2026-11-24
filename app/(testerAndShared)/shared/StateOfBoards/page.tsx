@@ -4,7 +4,7 @@ import IndicatorsTable from '../_components/indicatorsTable';
 import { useGlobal } from '../../../GlobalState';
 import headerStyles from '@/styles/headerStyles.module.css';
 import React from 'react';
-import { getList } from '@/utils/api_wrap/configAPI';
+import { getList } from '@/lib/api_wrap/configAPI';
 
 const StateOfBoards = () => {
 	const { currentWS, setPollingError } = useGlobal();

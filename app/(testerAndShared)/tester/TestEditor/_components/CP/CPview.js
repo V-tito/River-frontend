@@ -8,7 +8,7 @@ import { useGlobal } from '@/app/GlobalState';
 import { useCPManager } from '../../../utils/hooks/useCPmanager/useCPmanager';
 import CPload from './CPload';
 import StyledGrid from '../styledGrid';
-import useGetterStatetable from '@/utils/hooks/useGetterStateTable';
+import useGetterStatetable from '@/lib/hooks/useGetterStateTable';
 import UploadCPbutton from '../uploadCPbutton';
 
 function useSetterInit(validSettersRef) {

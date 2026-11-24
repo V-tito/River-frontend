@@ -1,5 +1,5 @@
 import styles from './stateTable.module.css';
-import StateIndicator from './stateIndicator';
+import StateIndicator from '../../_components/stateIndicator';
 import React, { useState, useEffect } from 'react';
 import { useGlobal } from '../../../GlobalState';
 import PropTypes from 'prop-types';
@@ -7,7 +7,7 @@ import {
 	getSulState,
 	getBoardState,
 	getSignalState,
-} from '@/utils/api_wrap/protocol';
+} from '@/lib/api_wrap/protocol';
 const IndicatorsTable = ({ data, board, sul = false, group = null }) => {
 	const { currentWS, setPollingError } = useGlobal();
 	const [allStates, setAllStates] = useState({});

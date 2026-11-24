@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import styles from './controlPanel.module.css';
-import { getBackground } from '@/utils/api_wrap/fileAPI';
+import { getBackground } from '@/lib/api_wrap/fileAPI';
 function StyledGrid({ noConf, style, envName, children }) {
 	const [back, setBack] = useState('');
 	const [dims, setDims] = useState({});

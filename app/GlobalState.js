@@ -2,7 +2,7 @@
 //import //logger from "..///logger";
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import PropTypes from 'prop-types';
-import { checkExistence } from '@/utils/api_wrap/configAPI';
+import { checkExistence } from '@/lib/api_wrap/configAPI';
 const GlobalContext = createContext();
 
 export const GlobalProvider = ({ children }) => {

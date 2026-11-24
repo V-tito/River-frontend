@@ -1,8 +1,8 @@
 import styles from '@/components/forStatePages/envToggler.module.css';
 import buttonStyles from '@/styles/buttonStyles.module.css';
-import { toggleEnv } from '@/utils/api_wrap/protocol';
+import { toggleEnv } from '@/lib/api_wrap/protocol';
 import { useGlobal } from '@/app/GlobalState';
-import StateIndicator from '../../../../../components/forStatePages/stateIndicator';
+import StateIndicator from '../stateIndicator';
 
 const EnvToggler = () => {
 	const { currentWS, envOn, setEnvOn } = useGlobal();

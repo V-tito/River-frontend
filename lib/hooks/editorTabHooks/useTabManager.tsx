@@ -1,5 +1,5 @@
 import { useCallback, useState, useEffect, useRef } from 'react';
-import { usePersistentData } from '@/utils/hooks/usePersistentData';
+import { usePersistentData } from '@/lib/hooks/usePersistentData';
 import { Command } from '../command/command';
 import { CommandConstructionToolkit } from '../command/commandConstructionToolkit';
 import { EditorTab, addErrorId, fpath } from './utils';
@@ -8,7 +8,7 @@ import {
 	postTest,
 	renameFile,
 	deleteFile,
-} from '@/utils/api_wrap/testerFilesAPI/fileAPI';
+} from '@/lib/api_wrap/testerFilesAPI/fileAPI';
 export function useTabManager(scheme: string) {
 	const [currentTabId, setCurrentTabId] = useState<string | null>(null);
 	const [tabs, setTabs] = useState<Record<string, EditorTab>>({});

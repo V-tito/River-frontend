@@ -1,4 +1,4 @@
-import { CommandBarHelpers } from '@/utils/hooks/command/commandBarHelpers';
+import { CommandBarHelpers } from '@/lib/hooks/command/commandBarHelpers';
 import styles from '../commandBar.module.css';
 import inputStyles from '@/styles/inputStyles.module.css';
 const { translateFields } = CommandBarHelpers;

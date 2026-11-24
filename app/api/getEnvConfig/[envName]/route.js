@@ -1,7 +1,7 @@
 import path from 'path';
-import { getList } from '@/utils/api_wrap/configAPI';
+import { getList } from '@/lib/api_wrap/configAPI';
 import { Builder } from 'xml2js';
-import { fetchAllSignalsInTheEnv } from '@/utils/api_wrap/dataProcessingHelpers/getHelpers';
+import { fetchAllSignalsInTheEnv } from '@/lib/api_wrap/dataProcessingHelpers/getHelpers';
 const processEnvConfig = async envName => {
 	const res = {};
 	try {

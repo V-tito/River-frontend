@@ -1,5 +1,5 @@
-import { checkExistence } from '@/utils/api_wrap/configAPI';
-import { isExtEntry } from '@/utils/interfaces/CPtypes';
+import { checkExistence } from '@/lib/api_wrap/configAPI';
+import { isExtEntry } from '@/lib/interfaces/CPtypes';
 
 import { baseMode } from './baseMode';
 

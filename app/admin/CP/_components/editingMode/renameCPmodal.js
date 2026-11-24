@@ -4,7 +4,7 @@ import { useForm } from 'react-hook-form';
 import buttonStyles from '@/styles/buttonStyles.module.css';
 import inputStyles from '@/styles/inputStyles.module.css';
 import InlineModal from '@/components/modals/inlineModal';
-import { netError } from '@/utils/api_wrap/netError';
+import { netError } from '@/lib/api_wrap/netError';
 import { Edit3 } from '@deemlol/next-icons';
 function RenameCPmodal({ CPname, rename }) {
 	const { register, handleSubmit, resetDefaultValues, reset, watch } = useForm({

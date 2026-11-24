@@ -6,8 +6,8 @@ import {
 	getList,
 	checkExistence,
 	deleteEntity,
-} from '@/utils/api_wrap/configAPI';
-import { multiplePostPatch } from '@/utils/api_wrap/dataProcessingHelpers/postPatchHelpers';
+} from '@/lib/api_wrap/configAPI';
+import { multiplePostPatch } from '@/lib/api_wrap/dataProcessingHelpers/postPatchHelpers';
 import DownloadButton from '../../../../_components/fsControls/downloadButton';
 import PropTypes from 'prop-types';
 import { useGlobal } from '@/app/GlobalState';

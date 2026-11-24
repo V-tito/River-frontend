@@ -1,14 +1,8 @@
 import React, { useEffect, useState, useCallback } from 'react';
-import { usePersistentData } from '@/utils/hooks/usePersistentData';
+import { usePersistentData } from '@/lib/hooks/usePersistentData';
 
-import {
-	entryGen,
-	CPentry,
-	CPentryKeys,
-	CPstyle,
-	CP,
-} from '@/utils/interfaces/CPtypes';
-import { getCP, getCPlist } from '@/utils/api_wrap/fileAPI';
+import { CPentry, CP } from '@/lib/interfaces/CPtypes';
+import { getCP, getCPlist } from '@/lib/api_wrap/testerFilesAPI/fileAPI';
 import { makeCPfromContents } from './helpers';
 
 export function baseMode(envName: string, mode: string) {

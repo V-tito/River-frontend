@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import InlineModal from '../inlineModal';
 import PropTypes from 'prop-types';
 import inputStyles from '@/styles/inputStyles.module.css';
-import exportBlob from '@/utils/exportBlob';
+import exportBlob from '@/lib/exportBlob';
 import PopupControlled from '../popups/popupControlled';
 import FlexMenuButton from '../buttons/flexMenuButton';
 /**

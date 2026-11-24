@@ -8,7 +8,7 @@ import buttonStyles from '@/styles/buttonStyles.module.css';
 import inputStyles from '@/styles/inputStyles.module.css';
 import headerStyles from '@/styles/headerStyles.module.css';
 import { Feedback } from '@dnd-kit/dom';
-import { getBackground } from '@/utils/api_wrap/fileAPI';
+import { getBackground } from '@/lib/api_wrap/fileAPI';
 
 function SortableElem({ index, setSpecs, item, data, groups, remove }) {
 	const { ref } = useSortable({ id: item.id, index: index, group: 'panel' });

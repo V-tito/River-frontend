@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import styles from '../controlPanel.module.css';
 import icons from '../icons';
-import { setSignalState } from '@/utils/api_wrap/protocol.js';
+import { setSignalState } from '@/lib/api_wrap/protocol.js';
 import StyledIcon from './styledIcon';
 
 /**

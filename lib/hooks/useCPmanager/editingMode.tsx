@@ -1,6 +1,6 @@
 import React, { useEffect, useCallback, useRef } from 'react';
-import { MinimalSignal } from '@/utils/interfaces/minimalSignal';
-import { netError } from '@/utils/api_wrap/netError';
+import { MinimalSignal } from '@/lib/interfaces/minimalSignal';
+import { netError } from '@/lib/api_wrap/netError';
 import {
 	entryGen,
 	CPentry,
@@ -12,12 +12,12 @@ import {
 	EntryStyle,
 	validateEntryStyle,
 	validateCoordinates,
-} from '@/utils/interfaces/CPtypes';
+} from '@/lib/interfaces/CPtypes';
 import {
 	postCP,
 	renameFile,
 	deleteFile,
-} from '@/utils/api_wrap/testerFilesAPI/fileAPI';
+} from '@/lib/api_wrap/testerFilesAPI/fileAPI';
 import { baseMode } from './baseMode';
 import { convertEntry, makeCPfromContents } from './helpers';
 import { useCPStyleManager } from './useCPStyleManager';

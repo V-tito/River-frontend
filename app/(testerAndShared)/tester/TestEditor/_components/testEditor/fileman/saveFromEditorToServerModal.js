@@ -7,7 +7,7 @@ import headerStyles from '@/styles/headerStyles.module.css';
 import Modal from '../../app/_components/inlineModal';
 import PropTypes from 'prop-types';
 import { Upload, Save, Download, FilePlus } from '@deemlol/next-icons';
-import { postTest } from '@/utils/api_wrap/fileAPI';
+import { postTest } from '@/lib/api_wrap/fileAPI';
 const SaveFromEditorToServerModal = ({ formData, initName = null, scheme }) => {
 	const [filename, setFilename] = useState(
 		initName

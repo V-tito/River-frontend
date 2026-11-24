@@ -7,7 +7,34 @@
     "paths": {
       "@/*": [
         "./*"
-      ]
+      ],
+      "lib/*": [
+        "./lib/*"
+      ],
+      "RiverProtocolAPI" :[
+        "./lib/api_wrap/protocol"
+      ],
+      "RiverConfigAPI":[
+        "./lib/api_wrap/configAPI"
+      ],
+      "TesterFilesAPI":[
+        "./lib/api_wrap/testerFilesAPI/fileAPI"
+      ],
+      "fetchHelpers/*":[
+        "./lib/api_wrap/dataProcessingHelpers/*"
+      ],
+      "hooks/*":[
+        "./lib/hooks"
+      ],
+      "commandHooks/*":[
+        "./lib/hooks/command/*"
+      ],
+      "tabMan/*":[
+        "./lib/hooks/editorTabHooks/*"
+      ],
+      "CPman/*":[
+        "./lib/hooks/useCPmanager/*"
+      ],
     },
     // Environment Settings
     // See also https://aka.ms/tsconfig/module

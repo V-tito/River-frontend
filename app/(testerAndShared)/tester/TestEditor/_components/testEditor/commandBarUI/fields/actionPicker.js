@@ -1,5 +1,5 @@
 import React from 'react';
-import { CommandAction } from '@/utils/hooks/command/command';
+import { CommandAction } from '@/lib/hooks/command/command';
 //styles
 import inputStyles from '@/styles/inputStyles.module.css';
 import styles from '../commandBar.module.css';

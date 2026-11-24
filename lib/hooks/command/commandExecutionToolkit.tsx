@@ -1,14 +1,14 @@
 import assert from 'node:assert';
-import type { Command } from '@/utils/hooks/command/command';
+import type { Command } from '@/lib/hooks/command/command';
 import {
 	CommandAction,
 	commandTypeCheckers,
-} from '@/utils/hooks/command/command';
-import { checkExistence } from '@/utils/api_wrap/configAPI';
-import * as protocol from '@/utils/api_wrap/protocol';
-import { netError } from '@/utils/api_wrap/netError';
+} from '@/lib/hooks/command/command';
+import { checkExistence } from '@/lib/api_wrap/configAPI';
+import * as protocol from '@/lib/api_wrap/protocol';
+import { netError } from '@/lib/api_wrap/netError';
 import { CommandConstructionToolkit } from './commandConstructionToolkit';
-import { getTest } from '@/utils/api_wrap/testerFilesAPI/fileAPI';
+import { getTest } from '@/lib/api_wrap/testerFilesAPI/fileAPI';
 async function preprocess<T extends Command>(command: T) {
 	if (
 		commandTypeCheckers.isWaitForSignal(command) ||

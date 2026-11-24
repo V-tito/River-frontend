@@ -1,4 +1,4 @@
-import { fetchAllSignalsInTheEnv } from '@/utils/api_wrap/dataProcessingHelpers/getHelpers';
+import { fetchAllSignalsInTheEnv } from '@/lib/api_wrap/dataProcessingHelpers/getHelpers';
 export async function GET(req, res) {
 	const envName = req.query.envName; //schemeName
 	let sorted = false;

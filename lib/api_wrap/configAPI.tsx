@@ -1,4 +1,4 @@
-import { netError } from '@/utils/api_wrap/netError';
+import { netError } from '@/lib/api_wrap/netError';
 
 /**
  * get list of all db entities of given type with given parent.

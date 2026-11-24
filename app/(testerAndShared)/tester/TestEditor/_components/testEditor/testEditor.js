@@ -9,9 +9,9 @@ import SortableBarEditor from './commandBarUI/sortableBarEditor';
 import TabsFrame from './tabsFrame/tabsFrame';
 //hooks
 import { useGlobal } from '@/app/GlobalState';
-import { useTabManager } from '@/utils/hooks/editorTabHooks/useTabManager';
-import { useExecutionHook } from '@/utils/hooks/editorTabHooks/useExecutionHook';
-import { addErrorId } from '@/utils/hooks/editorTabHooks/utils';
+import { useTabManager } from '@/lib/hooks/editorTabHooks/useTabManager';
+import { useExecutionHook } from '@/lib/hooks/editorTabHooks/useExecutionHook';
+import { addErrorId } from '@/lib/hooks/editorTabHooks/utils';
 import { EditBlockProvider } from './contexts/editBlockContext';
 import { EnvProvider } from './contexts/envContext';
 import { ErrorIDsProvider } from './contexts/errorIDsContext';

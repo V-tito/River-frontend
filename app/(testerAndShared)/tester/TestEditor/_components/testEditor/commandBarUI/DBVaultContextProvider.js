@@ -1,6 +1,6 @@
 'use client';
 import PropTypes from 'prop-types';
-import { getTestList } from '@/utils/api_wrap/fileAPI';
+import { getTestList } from '@/lib/api_wrap/fileAPI';
 import React, { createContext, useEffect, useState } from 'react';
 
 export const DBVaultContext = createContext();

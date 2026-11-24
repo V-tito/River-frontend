@@ -1,7 +1,7 @@
 import {
 	fetchAllSignalsInTheEnv,
 	fetchOutputsOfAllBoards,
-} from '@/utils/api_wrap/dataProcessingHelpers/getHelpers';
+} from '@/lib/api_wrap/dataProcessingHelpers/getHelpers';
 export async function GET(req) {
 	const envName = req.query.envName; //schemeName
 	try {

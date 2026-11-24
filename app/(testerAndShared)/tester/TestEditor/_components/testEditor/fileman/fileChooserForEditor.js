@@ -4,7 +4,7 @@ import Modal from '../modals/inlineModal';
 import FlexMenuButton from '../../app/_components/buttons/flexMenuButton';
 import PopupControlled from '../../app/_components/popups/popupControlled';
 import { FilePlus } from '@deemlol/next-icons';
-import { getDirectoryStats } from '@/utils/api_wrap/fileAPI';
+import { getDirectoryStats } from '@/lib/api_wrap/fileAPI';
 import headerStyles from '@/styles/headerStyles.module.css';
 const FileChooser = ({ envName, category, openFile }) => {
 	const [files, setFiles] = useState([]);

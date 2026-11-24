@@ -4,10 +4,9 @@ import {
 	CPentryKeys,
 	CPstyle,
 	validateCoordinates,
-	Coordinates,
 	defaultSide,
 	EntryStyleKeys,
-} from '@/utils/interfaces/CPtypes';
+} from '@/lib/interfaces/CPtypes';
 
 export const convertEntry = (entry: entryGen) => {
 	const defaults = {

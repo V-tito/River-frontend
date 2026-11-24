@@ -1,4 +1,4 @@
-import { getList } from '@/utils/api_wrap/configAPI';
+import { getList } from '@/lib/api_wrap/configAPI';
 export async function GET(req) {
 	const { envName } = req.query;
 	try {
