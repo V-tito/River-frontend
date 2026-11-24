@@ -8,7 +8,7 @@ import { checkExistence } from '@/utils/api_wrap/configAPI';
 import * as protocol from '@/utils/api_wrap/protocol';
 import { netError } from '@/utils/api_wrap/netError';
 import { CommandConstructionToolkit } from './commandConstructionToolkit';
-import { getTest } from '@/utils/api_wrap/fileAPI';
+import { getTest } from '@/utils/api_wrap/testerFilesAPI/fileAPI';
 async function preprocess<T extends Command>(command: T) {
 	if (
 		commandTypeCheckers.isWaitForSignal(command) ||
@@ -123,8 +123,8 @@ async function execute<T extends Command>(
 		const exists = await checkExistence(
 			command.signalSubtype,
 			command.signal,
-			command.group,
-			command.schemeName
+			command.schemeName,
+			command.group
 		);
 		if (!exists) throw new Error('Несуществующий сигнал');
 		console.debug('command has existing signal');

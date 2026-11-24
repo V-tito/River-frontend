@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useState, useEffect, useRef } from 'react';
 import { usePersistentData } from '@/utils/hooks/usePersistentData';
 import { Command } from '../command/command';
 import { CommandConstructionToolkit } from '../command/commandConstructionToolkit';
@@ -8,7 +8,7 @@ import {
 	postTest,
 	renameFile,
 	deleteFile,
-} from '@/utils/api_wrap/fileAPI';
+} from '@/utils/api_wrap/testerFilesAPI/fileAPI';
 export function useTabManager(scheme: string) {
 	const [currentTabId, setCurrentTabId] = useState<string | null>(null);
 	const [tabs, setTabs] = useState<Record<string, EditorTab>>({});
@@ -16,7 +16,10 @@ export function useTabManager(scheme: string) {
 		storageKey: 'editor-contents',
 		storageType: 'session',
 	});
-
+	const currentTab = useRef({});
+	useEffect(() => {
+		if (currentTabId) currentTab.current = tabs?.[currentTabId] ?? {};
+	}, [currentTabId, tabs]);
 	const addTab = useCallback(
 		async (filename: string | null = null) => {
 			const name = filename || 'untitled' + Date.now();
@@ -105,7 +108,13 @@ export function useTabManager(scheme: string) {
 			current: currentTabId,
 		});
 	}, [tabs, currentTabId]);
-
+	// Auto-save on change (with debounce)
+	useEffect(() => {
+		const timeoutId = setTimeout(() => {
+			saveTabsToSessionStorage();
+		}, 500); // Debounce 500ms
+		return () => clearTimeout(timeoutId);
+	}, [saveTabsToSessionStorage]);
 	const loadTabsFromSessionStorage = useCallback(() => {
 		const data = loadData();
 		if (data) {
@@ -301,5 +310,6 @@ export function useTabManager(scheme: string) {
 		setCurrentCommand,
 		toggleBeingExec,
 		setTabErrorIDs,
+		currentTab,
 	};
 }

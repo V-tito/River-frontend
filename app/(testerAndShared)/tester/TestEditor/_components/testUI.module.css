@@ -1,0 +1,18 @@
+.main{
+  display: grid;
+  grid-template-rows: minmax(300px,75vh) minmax(100px,15vh);
+  min-height: 400px;
+  max-height: 100vh;
+  height: min-content;
+  margin-right: 20px;
+}
+.workbench {
+  display: flex;
+box-sizing: border-box;
+min-width: 280px;
+  margin:5px;
+  max-height:80vh;
+  overflow: scroll;
+  height: 100%;
+  flex-grow:1
+}

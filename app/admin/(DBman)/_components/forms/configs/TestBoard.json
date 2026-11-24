@@ -1,0 +1,38 @@
+[
+    {"id": "name", 
+        "label": "Название:", 
+        "type": "text", 
+        "placeholder": "Буквы и цифры без пробелов",
+        "validation":{"required": "Пожалуйста, заполните это поле" }
+    },
+    {"id": "address", 
+        "label": "Адрес:", 
+        "type": "number", 
+        "placeholder": "Неотрицательное целое число",
+        "validation":{"required": "Пожалуйста, заполните это поле", "min":0}
+    },
+    {"id": "maxInputs", 
+        "label": "Число входных портов:", 
+        "type": "number", 
+        "placeholder": "32",
+        "validation":{"required": "Пожалуйста, заполните это поле", "min":1 }
+    },
+    {"id": "maxOutputs", 
+        "label": "Число выходов:", 
+        "type": "number", 
+        "placeholder": "24",
+        "validation":{"required": "Пожалуйста, заполните это поле", "min":1 }
+    },
+    {"id": "protocolVersion", 
+        "label": "Версия протокола:", 
+        "type": "number", 
+        "placeholder": "1",
+        "validation":{"required": "Пожалуйста, заполните это поле", "min":1 }
+    },
+    { "id": "description", 
+        "label": "Описание:", 
+        "type": "textarea", 
+        "placeholder": "Развернутое описание платы",
+        "validation":{}
+    }
+    ]

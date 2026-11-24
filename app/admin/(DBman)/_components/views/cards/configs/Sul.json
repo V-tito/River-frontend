@@ -1,0 +1,7 @@
+{"features":[
+   
+    { "id": "comPort",  
+        "label": "COM-port:", 
+        "long":false
+    }
+    ]}

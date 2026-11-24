@@ -11,6 +11,16 @@ function formatSignalsByType(signals, groupName) {
 		{ outputs: [], inputs: [] }
 	);
 }
+export async function fetchGroupsAndBoards(currentWS) {
+	const response = await fetch(
+		`/api/getListsOfGroupsAndBoards/${currentWS.name}`
+	);
+	const data = await response.json();
+	if (!response.ok) {
+		throw new Error(`Ошибка сети ${response.status}`);
+	}
+	return data;
+}
 
 export async function fetchAllSignalsInTheEnv(
 	envName,

@@ -1,0 +1,25 @@
+{"features":[
+    { "id": "testBoard", 
+        "label": "Плата: ",
+        "long":false
+    },
+    { "id": "channel", 
+        "label": "Канал: ",
+        "long":false
+    },
+    { "id": "turnedOnStatusName", 
+        "label": "Имя активного состояния: ",
+        "long":true
+    },
+    { "id": "turnedOffStatusName", 
+        "label": "Имя неактивного состояния: ",
+        "long":true
+    }
+    ],
+"types":[{ "id": "isOutput", 
+"label": "Вид сигнала: ",
+"alias":{"true":"Исходящий","false":"Входящий"}},
+{ "id": "isStraight", 
+"label": "Тип сигнала: ",
+"alias":{"true":"Прямой","false":"Инвертированный"}
+}]}

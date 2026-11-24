@@ -13,7 +13,11 @@ import {
 	validateEntryStyle,
 	validateCoordinates,
 } from '@/utils/interfaces/CPtypes';
-import { postCP, renameFile, deleteFile } from '@/utils/api_wrap/fileAPI';
+import {
+	postCP,
+	renameFile,
+	deleteFile,
+} from '@/utils/api_wrap/testerFilesAPI/fileAPI';
 import { baseMode } from './baseMode';
 import { convertEntry, makeCPfromContents } from './helpers';
 import { useCPStyleManager } from './useCPStyleManager';

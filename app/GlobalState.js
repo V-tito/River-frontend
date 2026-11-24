@@ -19,16 +19,15 @@ export const GlobalProvider = ({ children }) => {
 		}
 	});
 	const [pollingError, setPollingError] = useState(null);
-	const [schemeOn, setSchemeOn] = useState(null);
+	const [envOn, setEnvOn] = useState(null);
+	/**@todo make sure i only use name everywhere and change this to storing only name (it stores id now, which is a massive rudiment from early dev) */
 	const [currentWS, setCurrentWS] = useState(() => {
 		if (typeof window !== 'undefined') {
-			//logger.info("Setting up default scheme")
 			try {
 				const storedScheme = localStorage.getItem('currentWS');
 				if (storedScheme) {
 					const parsedScheme = JSON.parse(storedScheme);
 					const exists = checkExistence('Scheme', parsedScheme.name);
-					//logger.info("set up default scheme from local storage",storedScheme)
 					if (exists) return parsedScheme;
 					else return null;
 				}
@@ -61,8 +60,8 @@ export const GlobalProvider = ({ children }) => {
 				setPollingError,
 				navProfile,
 				setNavProfile,
-				schemeOn,
-				setSchemeOn,
+				envOn,
+				setEnvOn,
 			}}
 		>
 			{children}

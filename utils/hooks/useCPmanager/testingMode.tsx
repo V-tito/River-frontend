@@ -27,8 +27,9 @@ export function testingMode(envName: string) {
 								const valid = await checkExistence(
 									'Signal',
 									elem.signal.name,
-									elem.signal.parentGroup,
-									envName
+
+									envName,
+									elem.signal.parentGroup
 								);
 
 								return { ...elem, valid: valid };

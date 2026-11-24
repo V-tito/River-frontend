@@ -1,20 +1,30 @@
 import { netError } from '@/utils/api_wrap/netError';
+
+/**
+ * get list of all db entities of given type with given parent.
+ * @param type - the db entity.
+ * @param parentName - group if type is signal or sulsignal, env otherwise
+ * @param envName - env if type is signal or sulsignal, omittable otherwise
+ * @returns array of entities; **on request failure, throws netError that needs to be caught where this func is implemented**
+ */
 export async function getList(
 	type: string,
 	parentName: string | null = null,
-	schemeName: string | null = null
+	envName: string | null = null
 ) {
 	let api;
+	/**Warning: in river api, with all entities BUT signals
+	 * request param *parentName* expects the name of env,
+	 * but *with signals and sulsignals*,
+	 * *parentName* expects the name of GROUP and *schemeName* expects the name of env
+	 */
 	if (['Signal', 'SulSignal'].includes(type)) {
-		if (parentName == null) {
-			throw new Error(`Не указана группа`);
+		if (parentName == null || envName == null) {
+			throw new Error(`Недостаточно параметров`);
 		}
-		if (schemeName == null) {
-			throw new Error(`Не указано рабочее пространство`);
-		}
-		api = `${process.env.API_URL}/api/river/v1/configurator/${type}?parentName=${parentName}&schemeName=${schemeName}`;
+		api = `${process.env.API_URL}/api/river/v1/configurator/${type}?parentName=${parentName}&schemeName=${envName}`;
 	} else
-		api = `${process.env.API_URL}/api/river/v1/configurator/${type}${parentName ? `?parentName=${parentName}` : ''}`;
+		api = `${process.env.API_URL}/api/river/v1/configurator/${type}${parentName && `?parentName=${parentName}`}`;
 	const response = await fetch(api, {
 		method: 'GET',
 		//headers: {'Content-Type': 'application/json',}
@@ -25,27 +35,35 @@ export async function getList(
 	const result = await response.json();
 	return result;
 }
+/**
+ * checks existense of an entity in base (for validating old test scenarios mostly)
+ * @param type type of db entity
+ * @param name name of entity
+ * @param envName name of env, omittable if the object checked is itself env
+ * @param group group, omittable if type of entity is not signal or sulsignal
+ * @returns bool; **on request failure, throws netError that needs to be caught where this func is implemented**
+ */
 export async function checkExistence(
 	type: string,
 	name: string,
-	group: string | null = null,
-	schemeName: string | null = null
+	envName: string | null = null,
+	group: string | null = null
 ) {
-	console.debug('params of CheckExistense', type, name, group, schemeName);
+	console.debug('params of CheckExistense', type, name, group, envName);
 	let api;
 	if (type == 'Signal') {
 		if (group == null) {
 			throw new Error(`Не указана группа сигнала`);
 		}
-		if (schemeName == null) {
+		if (envName == null) {
 			throw new Error(`Не указано рабочее пространство`);
 		}
-		api = `${process.env.API_URL}/api/river/v1/configurator/${type}/exists?schemeName=${schemeName}&group=${group}&signal=${name}`;
+		api = `${process.env.API_URL}/api/river/v1/configurator/${type}/exists?schemeName=${envName}&group=${group}&signal=${name}`;
 	} else if (type == 'GroupOfSignals') {
-		if (schemeName == null) {
+		if (envName == null) {
 			throw new Error(`Не указано рабочее пространство`);
 		}
-		api = `${process.env.API_URL}/api/river/v1/configurator/${type}/exists?schemeName=${schemeName}&name=${name}`;
+		api = `${process.env.API_URL}/api/river/v1/configurator/${type}/exists?schemeName=${envName}&name=${name}`;
 	} else {
 		api = `${process.env.API_URL}/api/river/v1/configurator/${type}/exists?name=${name}`;
 	}
@@ -59,6 +77,15 @@ export async function checkExistence(
 	const result = await response.json();
 	return result;
 }
+
+/**
+ * Posts entity to base. *Recommended to use **postHelper** instead*,
+ * since that function, before sending, pre-formats data from forms etc to format that River API can digest.
+ * postHelper can be found in utils/dataProcessingHelpers/postPatchHelpers
+ * @param type entity typ
+ * @param body record with fields corresponding to this entity type format in base (TODO make proper interfaces for that)
+ * @returns response read as json, usually unneeded; **on request failure, throws netError that needs to be caught where this func is implemented**
+ */
 export async function postEntity(type: string, body: Object) {
 	const response = await fetch(
 		`${process.env.API_URL}/api/river/v1/configurator/${type}`,
@@ -75,6 +102,14 @@ export async function postEntity(type: string, body: Object) {
 	const result = await response.json();
 	return result;
 }
+/**
+ * Posts entity to base. *Recommended to use **patchHelper** instead*,
+ * since that function, before sending, pre-formats data from forms etc to format that River API can digest.
+ * patchHelper can be found in utils/dataProcessingHelpers/postPatchHelpers
+ * @param type entity typ
+ * @param body record with fields corresponding to this entity type format in base (TODO make proper interfaces for that)
+ * @returns response read as json, usually unneeded; **on request failure, throws netError that needs to be caught where this func is implemented**
+ */
 export async function patchEntity(type: string, body: Object) {
 	const response = await fetch(
 		`${process.env.API_URL}/api/river/v1/configurator/${type}`,
@@ -90,32 +125,39 @@ export async function patchEntity(type: string, body: Object) {
 	const result = await response.json();
 	return result;
 }
+/**
+ * deletes from base
+ * @param type type of db entity
+ * @param name name of entity
+ * @param envName name of env, omittable if the object checked is itself env
+ * @param group group, omittable if type of entity is not signal or sulsignal
+ * @returns void; **on request failure, throws netError that needs to be caught where this func is implemented**
+ */
 export async function deleteEntity(
 	type: string,
 	name: string,
-	group: string | null = null,
-	schemeName: string | null = null
+	envName: string | null = null,
+	group: string | null = null
 ) {
 	let api;
 	if (['Signal', 'SulSignal'].includes(type)) {
-		if (group == null) {
+		if (group == null || group == undefined) {
 			throw new Error(`Не указана группа сигнала`);
 		}
-		if (schemeName == null) {
+		if (envName == null) {
 			throw new Error(`Не указано рабочее пространство`);
 		}
-		api = `${process.env.API_URL}/api/river/v1/configurator/${type}?schemeName=${schemeName}&group=${group}&signal=${name}`;
+		api = `${process.env.API_URL}/api/river/v1/configurator/${type}?schemeName=${envName}&group=${group}&signal=${name}`;
 	} else if (type == 'GroupOfSignals') {
-		if (schemeName == null) {
+		if (envName == null) {
 			throw new Error(`Не указано рабочее пространство`);
 		}
-		api = `${process.env.API_URL}/api/river/v1/configurator/${type}?name=${name}&schemeName=${schemeName}`;
+		api = `${process.env.API_URL}/api/river/v1/configurator/${type}?name=${name}&schemeName=${envName}`;
 	} else {
 		api = `${process.env.API_URL}/api/river/v1/configurator/${type}?name=${name}`;
 	}
 	const response = await fetch(api, {
 		method: 'DELETE',
-		//headers: {'Content-Type': 'application/json',}
 	});
 	if (!response.ok) {
 		throw new Error(`Ошибка сети ${response.status}`);

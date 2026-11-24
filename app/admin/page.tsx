@@ -1,6 +1,6 @@
 'use client';
-import SetCurrentWS from '@/components/forms/setCurrentWSForm';
-import React, { Component } from 'react';
+import SetCurrentWSForm from '../_components/setCurrentWSForm';
+import React from 'react';
 import headerStyles from '@/styles/headerStyles.module.css';
 const Home = () => {
 	return (
@@ -8,7 +8,7 @@ const Home = () => {
 			<h1 className={headerStyles.mainHeader}>
 				Программа тестирования СУЛ &quot;Река&quot;
 			</h1>
-			<SetCurrentWS></SetCurrentWS>
+			<SetCurrentWSForm></SetCurrentWSForm>
 		</div>
 	);
 };

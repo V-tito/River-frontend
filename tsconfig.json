@@ -66,9 +66,9 @@
     "**/*.mts",
     ".next\\dev/types/**/*.ts",
     ".next\\dev/types/**/*.ts",
-    "components/forms/addForm.js",
+    "components/_unused/addForm.js",
     "utils/hooks/usePersistentData.js"
-  ],
+, "app/api/getEnvConfig/[envName]/route.js"  ],
   "exclude": [
     "node_modules"
   ]

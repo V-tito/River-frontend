@@ -1,0 +1,53 @@
+'use client';
+import React from 'react';
+import styles from './navigation.module.css';
+import Link from 'next/link';
+import { useGlobal } from '../../GlobalState';
+import { usePathname } from 'next/navigation';
+import navConfigs from '../../_configs/navConfigs';
+const NavigationBar = () => {
+	const { currentWS, navProfile } = useGlobal();
+	const path = usePathname();
+	const config = navConfigs[navProfile ?? 'shared'];
+	const sharedConf = navConfigs.shared;
+	const jointConf = {
+		common: { ...config.common, ...sharedConf.common },
+		envDependent: { ...config.envDependent, ...sharedConf.envDependent },
+	};
+
+	return (
+		<div className={styles.sidebar}>
+			<nav className={styles.nav}>
+				<ul>
+					{jointConf.common.map(item => (
+						<li
+							className={`${styles.li} ${
+								(item.link == path ||
+									(item.link != `/` &&
+										item.link != `/${navProfile}` &&
+										path.includes(item.link))) &&
+								styles.activeTab
+							}`}
+							key={item.id}
+						>
+							<Link href={item.link}>{item.name}</Link>
+						</li>
+					))}
+					{currentWS != null &&
+						jointConf.schemeDependent.map(item => (
+							<div key={item.id}>
+								<li
+									className={`${styles.li} ${
+										path.includes(item.link) && styles.activeTab
+									}`}
+								>
+									<Link href={item.link}>{item.name}</Link>
+								</li>
+							</div>
+						))}
+				</ul>
+			</nav>
+		</div>
+	);
+};
+export default NavigationBar;

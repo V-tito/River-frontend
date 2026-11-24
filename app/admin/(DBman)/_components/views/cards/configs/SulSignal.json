@@ -1,0 +1,29 @@
+{"features":
+[
+   
+    { "id": "parentSul", 
+        "label": "СУЛ: ", 
+        "long":false
+    },
+    { "id": "byteShift", 
+        "label": "Сдвиг в байтах:", 
+        "long":false
+    },
+    { "id": "firstBit", 
+        "label": "Первый бит:", 
+        "long":false
+    },
+    { "id": "lastBit", 
+        "label": "Последний бит:", 
+        "long":false
+    },
+    { "id": "turnedOnStatusName", 
+        "label": "Имя активного состояния:", 
+        "long":true
+    },
+    { "id": "turnedOffStatusName", 
+        "label": "Имя неактивного состояния:", 
+        "long":true
+    }
+    
+]}

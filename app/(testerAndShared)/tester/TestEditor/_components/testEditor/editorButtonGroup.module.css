@@ -1,0 +1,13 @@
+@container(width<=150px){
+    .buttons{
+      justify-content: left!important;
+    }
+  }
+  .buttons{
+    display: grid;
+    grid-template-columns: repeat(auto-fit,64px);
+  min-width: 140px;
+  width: 100%;
+  justify-content: center;
+  height: min-content;
+  }

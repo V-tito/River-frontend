@@ -3,19 +3,7 @@ import {
 	patchEntity,
 	checkExistence,
 } from '@/utils/api_wrap/configAPI';
-const fetchGroupsAndBoards = async currentWS => {
-	try {
-		const response = await fetch(
-			`/api/getAddConfig/getListsOfGroupsAndBoards/${currentWS.name}`
-		);
-		const data = await response.json();
-		if (!response.ok) {
-			throw new Error(`Ошибка сети ${response.status}`);
-		}
-		return data;
-	} catch (err) {}
-};
-
+import { fetchGroupsAndBoards } from './getHelpers';
 async function preprocessData(data, table, currentWS) {
 	console.debug('dta in preprocess data', data);
 	let newFormData = { ...data };
@@ -72,8 +60,8 @@ async function processFileEntry(entry, table, currentWS) {
 		const exists = await checkExistence(
 			table,
 			entry.name,
-			entry.parentGroup ? entry.parentGroup : null,
-			currentWS != null ? currentWS.name : null
+			currentWS != null ? currentWS.name : null,
+			entry.parentGroup ? entry.parentGroup : null
 		);
 		if (exists) {
 			await patchHelper(entry, table, currentWS);

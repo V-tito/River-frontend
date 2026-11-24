@@ -1,0 +1,53 @@
+[
+    { "id": "name", 
+        "label": "Название:", 
+        "type": "text", 
+        "placeholder": "Буквы и цифры без пробелов",
+        "validation":{"required": "Пожалуйста, заполните это поле" }
+    },
+    { "id": "parentGroup", 
+        "label": "Выберите группу: ", 
+        "type": "select", 
+        "validation":{"required": "Пожалуйста, выберите группу"}
+    },
+    { "id": "testBoard", 
+        "label": "Выберите плату: ", 
+        "type": "select", 
+        "validation":{"required": "Пожалуйста, выберите плату" } 
+    },
+    { "id": "channel", 
+        "label": "Канал:", 
+        "type": "number", 
+        "placeholder": "Неотрицательное целое число",
+        "validation":{"required": "Пожалуйста, заполните это поле", "min":0 }
+    },
+    { "id": "isOutput", 
+        "label": "Вид сигнала:", 
+        "type": "radio", 
+        "required": "Пожалуйста, выберите вид сигнала", 
+        "values": ["Исходящий","Входящий"]
+    },
+    { "id": "isStraight", 
+        "label": "Тип сигнала:", 
+        "type": "radio", 
+        "required": "Пожалуйста,  выберите тип сигнала", 
+        "values": ["Прямой","Инвертированный"]
+    },
+    { "id": "turnedOnStatusName", 
+        "label": "Имя активного состояния:", 
+        "type": "textarea", 
+        "placeholder": "Поведение системы, когда сигнал активен",
+        "validation":{"required": "Пожалуйста, заполните это поле" }
+    },
+    { "id": "turnedOffStatusName", 
+        "label": "Имя неактивного состояния:", 
+        "type": "textarea", 
+        "placeholder": "Поведение системы, когда сигнал неактивен",
+        "validation":{"required": "Пожалуйста, заполните это поле" }
+    },
+    { "id": "description", 
+        "label": "Описание:", 
+        "placeholder": "Развернутое описание сигнала",
+        "type": "textarea", 
+        "validation":{}
+    }]

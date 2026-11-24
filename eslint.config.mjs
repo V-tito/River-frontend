@@ -8,7 +8,7 @@ import { defineConfig } from 'eslint/config';
 
 export default defineConfig([
 	{
-		files: ['**/*.{js,mjs,cjs,ts,mts,cts,jsx,tsx}'],
+		files: ['**/*.{js,mjs,cjs,mts,cts,jsx}'],
 		plugins: { js },
 		extends: ['js/recommended'],
 		languageOptions: { globals: { ...globals.browser, ...globals.node } },

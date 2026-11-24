@@ -1,0 +1,9 @@
+  .sidebar {
+    max-width:15em;
+    min-width:min-content;
+    height: 100%;  
+    box-sizing: content-box;
+    justify-content: center;
+    justify-items: center;
+  }
+  

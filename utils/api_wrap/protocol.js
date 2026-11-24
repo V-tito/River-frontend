@@ -24,7 +24,7 @@ async function abortableFetch(
 	return result;
 }
 
-export async function toggleScheme(schemeName, state = true, abort) {
+export async function toggleEnv(schemeName, state = true, abort) {
 	const api = `${process.env.API_URL}/api/river/v1/protocol/turnOn?schemeName=${schemeName}&isTurnOn=${state}`;
 	const result = await abortableFetch(
 		api,

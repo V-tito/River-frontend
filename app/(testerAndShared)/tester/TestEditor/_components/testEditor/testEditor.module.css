@@ -1,0 +1,17 @@
+
+  .buttonGroups{
+    display: grid;
+    width: 100%;
+    height: fit-content;
+  }
+  @container(width>300px){
+    .buttonGroups{
+    grid-template-columns: 1fr 2fr;
+
+    }
+  }
+  @container(width<=300px){
+    .buttonGroups{
+    grid-template-columns: 1fr;
+    }
+  }

@@ -1,0 +1,54 @@
+[
+    { "id": "name", 
+        "label": "Название:", 
+        "type": "text", 
+        "placeholder": "Буквы и цифры без пробелов",
+        "validation":{"required": "Пожалуйста, заполните это поле" }
+    },
+    { "id": "parentGroup", 
+        "label": "Выберите группу: ", 
+        "type": "select", 
+        "validation":{"required": "Пожалуйста, выберите группу"}
+    },
+    { "id": "parentSul", 
+        "label": "Выберите СУЛ: ", 
+        "type": "select", 
+        "validation":{"required": "Пожалуйста, выберите СУЛ" } 
+    },
+    { "id": "byteShift", 
+        "label": "Сдвиг в байтах:", 
+        "type": "number", 
+        "placeholder": "Целое число от 0 до 30",
+        "validation":{"required": "Пожалуйста, заполните это поле", "min":0,"max":30,"valueAsNumber":true }
+    },
+    { "id": "firstBit", 
+        "label": "Первый бит:", 
+        "type":  "number", 
+        "placeholder": "Целое число от 0 до 7",
+        "validation":{"required": "Пожалуйста, заполните это поле", "min":0,"max":7,"valueAsNumber":true }
+    },
+    { "id": "lastBit", 
+        "label": "Последний бит:", 
+        "type":  "number", 
+        "placeholder": "Целое число от 0 до 7",
+        "validation":{"required": "Пожалуйста, заполните это поле", "min":0,"max":7,"valueAsNumber":true }
+    },
+    { "id": "turnedOnStatusName", 
+        "label": "Имя активного состояния:", 
+        "type": "textarea", 
+        "placeholder": "Поведение системы, когда сигнал активен",
+        "validation":{"required": "Пожалуйста, заполните это поле" }
+    },
+    { "id": "turnedOffStatusName", 
+        "label": "Имя неактивного состояния:", 
+        "type": "textarea", 
+        "placeholder": "Поведение системы, когда сигнал неактивен",
+        "validation":{"required": "Пожалуйста, заполните это поле" }
+    },
+    { "id": "description", 
+        "label": "Описание:", 
+        "placeholder": "Развернутое описание сигнала",
+        "type": "textarea", 
+        "validation":{}
+    }
+]

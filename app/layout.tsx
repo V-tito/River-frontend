@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import React from 'react';
 //import { Geist, Geist_Mono } from "next/font/google";
 import './globals.css';
-import LeftSidebar from '../components/leftSidebar';
 import { GlobalProvider } from './GlobalState';
+import styles from './layout.module.css';
 
 /*const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -29,7 +29,7 @@ export default function RootLayout({
 		<html lang="ru">
 			<body>
 				<GlobalProvider>
-					<LeftSidebar>{children}</LeftSidebar>
+					<div className={styles.wrapper}>{children}</div>
 				</GlobalProvider>
 			</body>
 		</html>
