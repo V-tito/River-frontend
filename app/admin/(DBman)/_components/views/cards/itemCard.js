@@ -4,8 +4,8 @@ import styles from './cards.module.css';
 import buttonStyles from '@/styles/buttonStyles.module.css';
 import headerStyles from '@/styles/headerStyles.module.css';
 import PropTypes from 'prop-types';
-import ConfirmDeleteModal from '@/components/modals/confirmDeleteModal';
-import ManageEntityForm from '../forms/ManageEntityForm';
+import ConfirmDeleteInDB from '../../confirmDeleteInDB';
+import ManageEntityForm from '../../forms/manageEntityForm';
 import PopupForm from '@/app/_components/popups/popupForm';
 
 /**
@@ -56,22 +56,22 @@ const ItemCard = ({ type, item, config }) => {
 			<div className={buttonStyles.buttons}>
 				<PopupForm buttonLabel={'Изменить'}>
 					<ManageEntityForm
-						table={table}
+						table={type}
 						typ="patch"
 						prototype={item}
 					></ManageEntityForm>
 				</PopupForm>
-				<ConfirmDeleteModal
-					state={{
+				<ConfirmDeleteInDB
+					target={{
 						type: type,
 						name: item.name,
 						group: item?.parentGroup,
 					}}
-				></ConfirmDeleteModal>
+				/>
 			</div>
 			<PopupForm buttonLabel={'Создать копию'}>
 				<ManageEntityForm
-					table={table}
+					table={type}
 					typ="post"
 					prototype={item}
 				></ManageEntityForm>

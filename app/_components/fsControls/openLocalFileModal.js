@@ -39,7 +39,7 @@ const OpenLocalFileModal = ({
 			<FlexMenuButton
 				buttonTitle={title}
 				buttonLabel={buttonLabel}
-				onClick={setOpen(true)}
+				onClick={() => setOpen(true)}
 			/>
 			<PopupControlled open={open} setOpen={setOpen} label={title}>
 				<input

@@ -1,3 +1,3 @@
 { "common":[{"id":0,"name":"Главная","link":"/"}],
-    "schemeDependent":[{"id":5,"name":"Состояние сигналов","link":"/shared/StateOfSignals"},
+    "envDependent":[{"id":5,"name":"Состояние сигналов","link":"/shared/StateOfSignals"},
 {"id":6,"name":"Состояние тестовых плат","link":"/shared/StateOfBoards"}]}

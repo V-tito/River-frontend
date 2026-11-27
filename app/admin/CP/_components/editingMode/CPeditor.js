@@ -1,40 +1,21 @@
 'use client';
 import React, { useEffect, useState, useCallback, useRef } from 'react';
 import { Feedback } from '@dnd-kit/dom';
-import EditCPgrid from './editCPgrid';
 import AddElementMenu from './addElementMenu';
-import ChooseCP from '../chooseCP';
+import ChooseCP from '@/app/_components/controlPanel/chooseCP';
 import RenameCPmodal from './renameCPmodal';
 import NewCPbutton from './newCPbutton';
 import SaveButton from './saveButton';
 import SetCPSize from './setCPSize';
-import SetElementSize from './setElementSize';
 import SetCPBackground from './setCPBackground';
-import { Upload, Download } from '@deemlol/next-icons';
-import { useCPManager } from '../../../utils/hooks/useCPmanager/useCPmanager';
-import ConfirmFileDeleteModal from '@/components/modals/confirmFileDeleteModal';
-import SaveFromVarLocally from '@/components/modals/saveFromVarLocally';
+import { Upload } from '@deemlol/next-icons';
+import { useCPManager } from 'CPman/useCPmanager';
+import ConfirmFileDeleteModal from '../confirmFileDeleteModal';
+import DownloadButton from '@/app/_components/fsControls/downloadButton';
 import { DragDropProvider, useDraggable } from '@dnd-kit/react';
-import buttonStyles from '@/styles/buttonStyles.module.css';
-import inputStyles from '@/styles/inputStyles.module.css';
-import headerStyles from '@/styles/headerStyles.module.css';
 import EditCPelem from './editCPelem';
-import StyledGrid from '../styledGrid';
-function SortableElem({ index, setSpecs, item, data, groups, remove }) {
-	const { ref } = useSortable({ id: item.id, index: index, group: 'panel' });
-	return (
-		<li ref={ref} className={styles.li}>
-			<EditCPelem
-				index={index}
-				specs={item}
-				setSpecs={setSpecs}
-				groups={groups}
-				data={data}
-				remove={remove}
-			/>
-		</li>
-	);
-}
+import StyledGrid from '@/app/_components/controlPanel/styledGrid';
+
 function DraggableElem({ index, setSpecs, item, data, groups, remove }) {
 	const { ref, isDragging } = useDraggable({
 		id: item.id,
@@ -154,7 +135,7 @@ export default function CPeditor({ envName, setPollingError }) {
 			></ChooseCP>
 			<RenameCPmodal CPname={currentConfName} rename={renameCP} />
 			<SaveButton saveConf={saveCP} />
-			<SaveFromVarLocally
+			<DownloadButton
 				formData={CPs[currentConfName]}
 				initName={currentConfName}
 				label={<Upload />}

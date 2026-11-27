@@ -1,10 +1,12 @@
 'use client';
 import React from 'react';
-import styles from './leftSidebar.module.css';
+
+import styles from './sidebar.module.css';
 import NavigationBar from './navigationBar';
-import ErrorIndicatorBar from './navAndTrivial/errorIndicatorBar';
-import { useGlobal } from '../app/GlobalState';
+import ErrorIndicatorBar from './errorIndicatorBar';
+import { useGlobal } from '@/app/GlobalState';
 import PropTypes from 'prop-types';
+//import AdminSidebarUtils from '@/app/admin/(DBman)/_components/layout/adminSidebarUtils';
 
 /**
  * so, the intended use is: put it in layout, inside it put layout-specific sidebar stuff, near put main.
@@ -24,7 +26,7 @@ import PropTypes from 'prop-types';
  * @param {*} param0 children
  */
 const Sidebar = ({ children }) => {
-	const { pollingError } = useGlobal();
+	const { pollingError, navProfile, currentWS } = useGlobal();
 	return (
 		<aside className={styles.sidebar}>
 			<NavigationBar />
@@ -33,6 +35,8 @@ const Sidebar = ({ children }) => {
 		</aside>
 	);
 };
+//{navProfile=='admin'&&<AdminSidebarUtils currentWS={currentWS} />}
+//{navProfile=='tester'&&<AdminSidebarUtils currentWS={currentWS} />}
 
 Sidebar.propTypes = {
 	children: PropTypes.node,

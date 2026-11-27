@@ -8,7 +8,7 @@ import {
 	CoordKeys,
 	defaultSide,
 } from '@/lib/interfaces/CPtypes';
-import { MinimalSignal } from '@/lib/interfaces/minimalSignal';
+import { MinimalSignal } from '@/lib/interfaces/DBentities/minimalSignal';
 
 export function useCPStyleManager(
 	currentConfName: string | undefined,

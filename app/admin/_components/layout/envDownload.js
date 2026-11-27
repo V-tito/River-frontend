@@ -1,7 +1,6 @@
 'use client';
-import DownloadButton from './downloadButton';
 import getEnvConf from '@/lib/api_wrap/envConfAPI';
-import DownloadButton from '../../../../_components/fsControls/downloadButton';
+import DownloadButton from '@/app/_components/fsControls/downloadButton';
 
 /**
  * Exports current env.

@@ -2,8 +2,8 @@ import {
 	fetchAllSignalsInTheEnv,
 	fetchOutputsOfAllBoards,
 } from '@/lib/api_wrap/dataProcessingHelpers/getHelpers';
-export async function GET(req) {
-	const envName = req.query.envName; //schemeName
+export async function GET(req, { params }) {
+	const { envName } = await params;
 	try {
 		const byGroup = await fetchAllSignalsInTheEnv(
 			envName,
@@ -11,13 +11,13 @@ export async function GET(req) {
 		);
 		const byBoard = await fetchOutputsOfAllBoards(envName, false); //false goes for if it's sul
 		const result = { byGroup, byBoard };
-		Response.status(200).json(result);
+		return Response.json(result);
 	} catch (err) {
 		console.debug('error in sigs for tests', err);
 		if (err instanceof Error) {
-			Response.status(500).json({ message: err.message });
+			return new Response({ status: 500, message: err.message });
 		} else {
-			Response.status(500).json({ message: 'неизвестная ошибка' });
+			return new Response({ status: 500, message: String(err) });
 		}
 	}
 }

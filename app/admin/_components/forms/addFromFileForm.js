@@ -1,14 +1,14 @@
 import styles from './addFromFileForm.module.css';
 import headerStyles from '@/styles/headerStyles.module.css';
 import React, { useState } from 'react';
-import OpenLocalFileModal from '../../../../_components/fsControls/openLocalFileModal';
+import OpenLocalFileModal from '@/app/_components/fsControls/openLocalFileModal';
 import {
 	getList,
 	checkExistence,
 	deleteEntity,
 } from '@/lib/api_wrap/configAPI';
 import { multiplePostPatch } from '@/lib/api_wrap/dataProcessingHelpers/postPatchHelpers';
-import DownloadButton from '../../../../_components/fsControls/downloadButton';
+import DownloadButton from '../../../_components/fsControls/downloadButton';
 import PropTypes from 'prop-types';
 import { useGlobal } from '@/app/GlobalState';
 import { parseString } from 'xml2js';

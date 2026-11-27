@@ -1,20 +1,16 @@
 import { useState, useEffect } from 'react';
-import { netError } from '@/lib/api_wrap/netError';
 import { Loader } from '@deemlol/next-icons';
-import { FileMosaic, FileInputButton } from '@files-ui/react';
 import Image from 'next/image';
-import styles from '../controlPanel.module.css';
-import PopupForm from '../../../app/_components/popups/popupForm';
-import formStyles from '@/components/forms/form.module.css';
-import buttonStyles from '@/styles/buttonStyles.module.css';
-import inputStyles from '@/styles/inputStyles.module.css';
+import PopupForm from '@/app/_components/popups/popupForm';
+import formStyles from 'styles/form.module.css';
+import buttonStyles from 'styles/buttonStyles.module.css';
+import inputStyles from 'styles/inputStyles.module.css';
 import {
 	postImage,
 	getBackground,
 	getBackgroundsList,
-} from '@/lib/api_wrap/fileAPI';
-import InlineModal from '@/components/modals/inlineModal';
-import FlexMenuButton from '@/components/templateComponents/buttons/flexMenuButton';
+} from '@/lib/api_wrap/testerFilesAPI/fileAPI';
+import InlineModal from '@/app/_components/inlineModal';
 export default function SetCPBackground({ currentBack, setBack, envName }) {
 	const [availableBacks, setAvailable] = useState([]);
 	const [loading, setLoading] = useState(true);

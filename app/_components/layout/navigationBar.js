@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import styles from './navigation.module.css';
+import styles from './navigationBar.module.css';
 import Link from 'next/link';
 import { useGlobal } from '../../GlobalState';
 import { usePathname } from 'next/navigation';
@@ -9,12 +9,13 @@ const NavigationBar = () => {
 	const { currentWS, navProfile } = useGlobal();
 	const path = usePathname();
 	const config = navConfigs[navProfile ?? 'shared'];
+	console.debug('nav config', config);
 	const sharedConf = navConfigs.shared;
 	const jointConf = {
-		common: { ...config.common, ...sharedConf.common },
-		envDependent: { ...config.envDependent, ...sharedConf.envDependent },
+		common: [...config.common, ...sharedConf.common],
+		envDependent: [...config.envDependent, ...sharedConf.envDependent],
 	};
-
+	console.debug('nav joint conf', jointConf);
 	return (
 		<div className={styles.sidebar}>
 			<nav className={styles.nav}>
@@ -34,7 +35,7 @@ const NavigationBar = () => {
 						</li>
 					))}
 					{currentWS != null &&
-						jointConf.schemeDependent.map(item => (
+						jointConf.envDependent.map(item => (
 							<div key={item.id}>
 								<li
 									className={`${styles.li} ${

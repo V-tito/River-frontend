@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import Popup from 'reactjs-popup';
-import styles from './modal.module.css';
-import buttonStyles from '@/styles/buttonStyles.module.css';
-import inputStyles from '@/styles/inputStyles.module.css';
-import headerStyles from '@/styles/headerStyles.module.css';
+import styles from 'styles/modal.module.css';
+import buttonStyles from 'styles/buttonStyles.module.css';
+import inputStyles from 'styles/inputStyles.module.css';
+import headerStyles from 'styles/headerStyles.module.css';
 import Modal from '../../app/_components/inlineModal';
 import PropTypes from 'prop-types';
 import { Upload, Save, Download, FilePlus } from '@deemlol/next-icons';

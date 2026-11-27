@@ -1,12 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { useDraggable, useDroppable } from '@dnd-kit/react';
 import EditCPelem from './editCPelem';
-import styles from '../controlPanel.module.css';
+import styles from 'styles/controlPanel.module.css';
 import { useSortable } from '@dnd-kit/react/sortable';
 import { closestCenter } from '@dnd-kit/collision';
-import buttonStyles from '@/styles/buttonStyles.module.css';
-import inputStyles from '@/styles/inputStyles.module.css';
-import headerStyles from '@/styles/headerStyles.module.css';
 import { Feedback } from '@dnd-kit/dom';
 import { getBackground } from '@/lib/api_wrap/fileAPI';
 

@@ -1,16 +1,16 @@
 'use client';
-import React from 'react';
+import React, { useState } from 'react';
 import PropTypes from 'prop-types';
 import styles from './cards.module.css';
 import buttonStyles from '@/styles/buttonStyles.module.css';
-import AddFromFileModal from '@/components/modals/addFromFileModal';
-import ManageEntityForm from '../forms/ManageEntityForm';
+import AddFromFileModal from '../../../../_components/forms/addFromFileForm';
+import ManageEntityForm from '../../forms/manageEntityForm';
 import PopupControlled from '@/app/_components/popups/popupControlled';
 import PopupForm from '@/app/_components/popups/popupForm';
 const AddCard = ({ type, currentEnv }) => {
 	const [open, setOpen] = useState(false);
 	return (
-		<button className={`${styles.card}`} onClick={setOpen(true)}>
+		<button className={`${styles.card}`} onClick={() => setOpen(true)}>
 			<div className={styles.plusContainer}>
 				<span className={styles.plusSymbol}>+</span>
 				<span className={styles.plusText}>Новый элемент</span>
@@ -18,7 +18,7 @@ const AddCard = ({ type, currentEnv }) => {
 			<PopupControlled open={open} setOpen={setOpen} label="Создать элемент">
 				<div className={buttonStyles.buttons}>
 					<PopupForm buttonLabel={'Создать вручную'}>
-						<ManageEntityForm table={table} typ="post"></ManageEntityForm>
+						<ManageEntityForm table={type} typ="post"></ManageEntityForm>
 					</PopupForm>
 					<AddFromFileModal
 						currentEnv={currentEnv}

@@ -35,6 +35,7 @@
       "CPman/*":[
         "./lib/hooks/useCPmanager/*"
       ],
+      "styles/*":["./styles/*"]
     },
     // Environment Settings
     // See also https://aka.ms/tsconfig/module

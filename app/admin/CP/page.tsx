@@ -1,14 +1,19 @@
 'use client';
-//import RedirectForm from "../../components/redirect_form_for_board_nav"
-import { useRouter } from 'next/navigation';
-import { useEffect } from 'react';
-import { useGlobal } from '../../GlobalState';
-const RedirectStub = () => {
-	const { currentWS } = useGlobal();
-	const router = useRouter();
-	useEffect(() => {
-		router.push(`/admin/CP/${currentWS.name}`);
-	});
-	//return (<div><p>{"Введите номер схемы"}</p><RedirectForm table="TestBoard"></RedirectForm></div>)
+import React from 'react';
+import { useGlobal } from '@/app/GlobalState';
+import headerStyles from '@/styles/headerStyles.module.css';
+import CPeditor from './_components/editingMode/CPeditor';
+const CP = () => {
+	const { currentWS, setPollingError } = useGlobal();
+	console.debug('cws in cp', currentWS);
+	return (
+		<div>
+			<h1 className={headerStyles.sectionHeader}>
+				Редактировать панели управления:
+			</h1>
+			<CPeditor envName={currentWS.name} setPollingError={setPollingError} />
+		</div>
+	);
 };
-export default RedirectStub;
+
+export default CP;

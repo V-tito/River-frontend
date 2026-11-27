@@ -1,8 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import PopupForm from '@/components/templateComponents/popupForm';
-import Popup from 'reactjs-popup';
-import FlexMenuButton from '@/components/templateComponents/buttons/flexMenuButton';
-import PopupControlled from '@/components/templateComponents/popupControlled';
+import FlexMenuButton from '@/app/_components/buttons/flexMenuButton';
+import PopupControlled from '@/app/_components/popups/popupControlled';
 import { useForm } from 'react-hook-form';
 import buttonStyles from '@/styles/buttonStyles.module.css';
 import inputStyles from '@/styles/inputStyles.module.css';

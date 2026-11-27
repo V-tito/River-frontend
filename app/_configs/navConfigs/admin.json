@@ -1,6 +1,6 @@
 {
     "common":[{"id":2,"name":"Установить рабочее пространство","link":"/admin"}],
-    "schemeDependent":[
+    "envDependent":[
     {"id":1,"name":"СУЛ и тестовые платы","link":"/admin/TestBoard"},
     {"id":3,"name":"Группы сигналов","link":"/admin/GroupOfSignals"},
     {"id":4,"name":"Списки сигналов","link":"/admin/Signal"},

@@ -1,81 +1,36 @@
-import React, { useState } from 'react';
-import styles from './modal.module.css';
-import Popup from 'reactjs-popup';
-import buttonStyles from '@/styles/buttonStyles.module.css';
-import headerStyles from '@/styles/headerStyles.module.css';
-import Modal from '../../../_components/inlineModal';
-import './popup.css';
-import { netError } from '@/lib/api_wrap/netError';
+import React from 'react';
+import ConfirmDeleteModal from '../../_components/confirmDeleteModal';
+import { deleteFile } from '@/lib/api_wrap/testerFilesAPI/fileAPI';
+import { useGlobal } from '@/app/GlobalState';
 import { Trash } from '@deemlol/next-icons';
-import PropTypes from 'prop-types';
-import { deleteFile } from '@/lib/api_wrap/fileAPI';
+/**
+ * deletes file from vault (rn used on cps mostly).
+ * potential problem may arise with this definition of delFunc (see below)
+ * @param {*} param0 fields:
+ * - *fileCategory* - category of file (aka its subfolder in vault)
+ * - *fname* - file to be deleted
+ * - *deleteFunc* - if undef, deleteFile from api wrap will be used
+ * - *refresh* - action to perform after successful removal (needs to update dataView state in accordance with actual db data, so usually would be a fetch-and-set from base)
+ */
 const ConfirmFileDeleteModal = ({
-	envName,
 	fileCategory,
-	className,
 	fname,
 	deleteFunc = null,
 	afterDel = window.location.reload(),
 }) => {
-	const [error, setError] = useState(null);
-
-	const onConfirm = async () => {
-		try {
-			if (deleteFunc) await deleteFunc();
-			else await deleteFile(fileCategory, envName, fname);
-		} catch (err) {
-			setError(err);
-			console.log(`Error: ${err.message}`);
-		}
-	};
-
+	const { currentWS } = useGlobal();
 	return (
-		<Popup
-			trigger={
-				<button
-					className={
-						className
-							? className
-							: `${buttonStyles.button} ${buttonStyles.buttonFlex} ${buttonStyles.menuButton}`
-					}
-					title="Удалить"
-				>
-					<Trash />
-				</button>
+		<ConfirmDeleteModal
+			delFunc={
+				deleteFunc ??
+				(async () => {
+					await deleteFile(fileCategory, currentWS.name, fname);
+				})
 			}
-		>
-			{close => (
-				<div className={styles.container}>
-					<div className={headerStyles.modalHeader}>
-						{' '}
-						Подтверждение действия{' '}
-					</div>
-
-					<p className={styles.message}>Удалить файл?</p>
-					<div className={buttonStyles.buttons}>
-						<button
-							onClick={async () => {
-								await onConfirm();
-								if (error == null) {
-									close();
-									afterDel();
-								}
-							}}
-							className={`${buttonStyles.button} ${buttonStyles.menuButton}`}
-						>
-							Подтвердить
-						</button>
-						<button
-							onClick={() => close()}
-							className={`${buttonStyles.button} ${buttonStyles.deleteButton}`}
-						>
-							Отменить
-						</button>
-					</div>
-					<Modal state={error}>{error ? error.message : ''}</Modal>
-				</div>
-			)}
-		</Popup>
+			refresh={afterDel}
+			message="Удалить файл?"
+			buttonLabel={<Trash />}
+		/>
 	);
 };
 

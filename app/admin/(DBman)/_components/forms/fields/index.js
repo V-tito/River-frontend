@@ -6,6 +6,8 @@ const fields = {
 	select: SelectField,
 	radio: RadioField,
 	textarea: TextareaField,
-	input: InputField,
+	text: InputField,
+	string: InputField,
+	number: InputField,
 };
 export default fields;

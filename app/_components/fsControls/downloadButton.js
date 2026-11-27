@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import InlineModal from '../inlineModal';
 import PropTypes from 'prop-types';
 import inputStyles from '@/styles/inputStyles.module.css';
@@ -73,7 +73,7 @@ export default function DownloadButton({
 			<FlexMenuButton
 				buttonTitle={title}
 				buttonLabel={label}
-				onClick={setOpen(true)}
+				onClick={() => setOpen(true)}
 			/>
 
 			<PopupControlled open={open} setOpen={setOpen} label={label}>

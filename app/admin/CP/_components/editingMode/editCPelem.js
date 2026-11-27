@@ -1,11 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import styles from '../controlPanel.module.css';
-import icons from '../icons';
-import buttonStyles from '@/styles/buttonStyles.module.css';
-import inputStyles from '@/styles/inputStyles.module.css';
-import headerStyles from '@/styles/headerStyles.module.css';
+import styles from 'styles/controlPanel.module.css';
+import icons from '@/icons/CP';
+import inputStyles from 'styles/inputStyles.module.css';
 import Image from 'next/image';
-import CloseButton from '@/components/templateComponents/buttons/closeButton';
+import CloseButton from '@/app/_components/buttons/closeButton';
 
 /**
  * generates CP set selement for panel in test mode only (for the time being)

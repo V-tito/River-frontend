@@ -4,27 +4,26 @@ import DataView from '../_components/dataView';
 import { getList } from '@/lib/api_wrap/configAPI';
 import { useGlobal } from '@/app/GlobalState';
 import headerStyles from '@/styles/headerStyles.module.css';
-
+import { FormContextProvider } from '../_components/forms/formContext';
 const Schemelist = () => {
-	const { pollingError, setPollingError } = useGlobal();
+	const { pollingError, setPollingError, currentWS } = useGlobal();
 	const [data, setData] = useState([]);
 	const [loading, setLoading] = useState(true);
-
-	useEffect(() => {
-		const fetchData = async () => {
-			setPollingError(null);
-			try {
-				const result = await getList('Scheme');
-				setData(result);
-			} catch (err: unknown) {
-				if (err instanceof Error) {
-					setPollingError(err);
-				}
-			} finally {
-				setLoading(false);
+	const fetchView = async () => {
+		setPollingError(null);
+		try {
+			const result = await getList('Scheme');
+			setData(result);
+		} catch (err: unknown) {
+			if (err instanceof Error) {
+				setPollingError(err);
 			}
-		};
-		fetchData();
+		} finally {
+			setLoading(false);
+		}
+	};
+	useEffect(() => {
+		fetchView();
 	}, []);
 	if (loading) return <p className={headerStyles.warning}>Загрузка...</p>;
 	if (pollingError)
@@ -36,11 +35,17 @@ const Schemelist = () => {
 			<h1 className={headerStyles.sectionHeader}>
 				Список рабочих пространств:
 			</h1>
-			<DataView
-				data={data}
-				kind="Scheme"
-				label="рабочие пространства"
-			></DataView>
+			<FormContextProvider
+				defaultPrototype={{}}
+				afterSubmit={fetchView}
+				currentWS={currentWS}
+			>
+				<DataView
+					data={data}
+					kind="Env"
+					label="рабочие пространства"
+				></DataView>
+			</FormContextProvider>
 		</div>
 	);
 };

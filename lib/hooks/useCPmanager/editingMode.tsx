@@ -1,5 +1,5 @@
 import React, { useEffect, useCallback, useRef } from 'react';
-import { MinimalSignal } from '@/lib/interfaces/minimalSignal';
+import { MinimalSignal } from '@/lib/interfaces/DBentities/minimalSignal';
 import { netError } from '@/lib/api_wrap/netError';
 import {
 	entryGen,

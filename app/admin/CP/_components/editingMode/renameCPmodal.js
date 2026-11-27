@@ -1,10 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import PopupForm from '@/components/templateComponents/popupForm';
+import PopupForm from '@/app/_components/popups/popupForm';
 import { useForm } from 'react-hook-form';
-import buttonStyles from '@/styles/buttonStyles.module.css';
-import inputStyles from '@/styles/inputStyles.module.css';
-import InlineModal from '@/components/modals/inlineModal';
-import { netError } from '@/lib/api_wrap/netError';
+import buttonStyles from 'styles/buttonStyles.module.css';
+import inputStyles from 'styles/inputStyles.module.css';
+import InlineModal from '@/app/_components/inlineModal';
 import { Edit3 } from '@deemlol/next-icons';
 function RenameCPmodal({ CPname, rename }) {
 	const { register, handleSubmit, resetDefaultValues, reset, watch } = useForm({

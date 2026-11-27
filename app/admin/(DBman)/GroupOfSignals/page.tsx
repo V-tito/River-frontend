@@ -1,14 +1,53 @@
 'use client';
-//import RedirectForm from "../../components/redirect_form_for_board_nav"
-import { useRouter } from 'next/navigation';
-import { useEffect } from 'react';
-import { useGlobal } from '../../../GlobalState';
-const RedirectStub = () => {
-	const { currentWS } = useGlobal();
-	const router = useRouter();
+import React, { useEffect, useState } from 'react';
+import DataView from '../_components/dataView';
+import { useGlobal } from '@/app/GlobalState';
+import { getList } from '@/lib/api_wrap/configAPI';
+import headerStyles from '@/styles/headerStyles.module.css';
+import { FormContextProvider } from '../_components/forms/formContext';
+const GroupList = () => {
+	const { currentWS, pollingError, setPollingError } = useGlobal();
+	const [data, setData] = useState([]);
+	const [loading, setLoading] = useState(true);
+
+	const fetchView = async () => {
+		setPollingError(null);
+		try {
+			const result = await getList('GroupOfSignals', currentWS.name);
+			setData(result);
+		} catch (err: unknown) {
+			if (err instanceof Error) {
+				setPollingError(err);
+			}
+		} finally {
+			setLoading(false);
+		}
+	};
 	useEffect(() => {
-		router.push(`/admin/GroupOfSignals/${currentWS.name}`);
-	});
-	//return (<div><p>{"Введите номер схемы"}</p><RedirectForm table="TestBoard"></RedirectForm></div>)
+		fetchView();
+	}, [currentWS]);
+	if (loading) return <p className={headerStyles.warning}>Загрузка...</p>;
+	if (pollingError)
+		return (
+			<p className={headerStyles.warning}>Ошибка: {pollingError.message}</p>
+		);
+
+	return (
+		<div>
+			<h1 className={headerStyles.sectionHeader}>Список групп сигналов:</h1>
+			<FormContextProvider
+				defaultPrototype={{}}
+				afterSubmit={fetchView}
+				currentWS={currentWS}
+			>
+				<DataView
+					data={data}
+					kind="GroupOfSignals"
+					label="группы сигналов"
+				></DataView>
+			</FormContextProvider>
+		</div>
+	);
 };
-export default RedirectStub;
+
+export default GroupList;

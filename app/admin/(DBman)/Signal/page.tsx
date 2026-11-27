@@ -60,13 +60,16 @@ const SignalList = () => {
 	};
 	const fetchFormParentLists = async () => {
 		try {
-			const data = await fetchGroupsAndBoards(currentWS);
+			setFormLoading(true);
+			console.debug('fetching formnames');
+			const data = await fetchGroupsAndBoards(currentWS.name);
 			setFormnames({
 				//TODO make an interface for it
 				parentGroup: Object.keys(data.groups),
 				testBoard: Object.keys(data.boards),
 				parentSul: data.sul ? Object.keys(data.sul) : [],
 			});
+			console.debug('fetched formnames', formNames);
 		} catch (err) {
 			setPollingError(err);
 		} finally {
@@ -75,6 +78,7 @@ const SignalList = () => {
 	};
 	const fetchView = async () => {
 		setLoading(true);
+
 		await fetchData();
 		await fetchSulData();
 		setLoading(false);
@@ -82,9 +86,10 @@ const SignalList = () => {
 	useEffect(() => {
 		fetchView();
 		fetchFormParentLists();
-	}, [currentWS]);
+	}, []);
 
-	if (loading) return <p className={headerStyles.warning}>Загрузка...</p>;
+	if (loading || formLoading)
+		return <p className={headerStyles.warning}>Загрузка...</p>;
 	return (
 		<>
 			{groups.length > 0 &&
@@ -97,7 +102,7 @@ const SignalList = () => {
 									afterSubmit={fetchView}
 									parentNames={formNames}
 									preprocessPrototype={preprocessPrototype}
-									currentWS={currentWS.name}
+									currentWS={currentWS}
 								>
 									<DataView
 										data={data[group.name]}
@@ -121,7 +126,7 @@ const SignalList = () => {
 									afterSubmit={fetchView}
 									parentNames={formNames}
 									preprocessPrototype={preprocessPrototype}
-									currentWS={currentWS.name}
+									currentWS={currentWS}
 								>
 									<DataView
 										data={sulData[group.name]}

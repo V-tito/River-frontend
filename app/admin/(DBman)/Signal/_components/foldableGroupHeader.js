@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import headerStyles from 'styles/headerStyles.module.css';
 
 const FoldableGroupHeader = ({ name, sul = false, children }) => {
 	const [isOpen, setIsOpen] = useState(false);

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import styles from '../controlPanel.module.css';
+import styles from 'styles/controlPanel.module.css';
 import { useForm } from 'react-hook-form';
 
 export default function SetCPSize({ x, setX, y, setY, cp }) {

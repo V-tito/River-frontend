@@ -1,7 +1,7 @@
 import {
 	MinimalSignal,
 	ValidateMinimalSignal,
-} from '@/lib/interfaces/minimalSignal';
+} from '@/lib/interfaces/DBentities/minimalSignal';
 export interface Coordinates {
 	x: number;
 	y: number;

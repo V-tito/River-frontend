@@ -9,8 +9,10 @@ export const config = {
 	},
 };
 
-export async function POST(req) {
-	const { folder } = getPath(req);
+export async function POST(req, { params }) {
+	const { envName, category } = await params;
+	const filename = req.nextUrl.searchParams.get('filename');
+	const { folder } = getPath(envName, category, filename);
 	try {
 		fs.ensureDir(folder);
 		console.debug('started processing form');
@@ -42,7 +44,8 @@ export async function POST(req) {
 			console.debug('new path', newPath);
 			fs.rename(oldPath, newPath, err => {
 				if (err) {
-					return Response.status(500).json({
+					return new Response({
+						status: 500,
 						message: `Не удалось сохранить файл ${file.originalFilename}`,
 					});
 				}
@@ -54,16 +57,20 @@ export async function POST(req) {
 		await fs.fsync(dirFd);
 		await fs.close(dirFd);
 		console.debug('renamed');
-		return Response.status(200).json({ message: 'файл(ы) загружен(ы)' });
+		return Response.json({ message: 'файл(ы) загружен(ы)' });
 	} catch (err) {
-		return Response.status(500).json({
+		return new Response({
+			status: 500,
 			message: err.message ?? 'Не удалось сохранить файл',
 		});
 	}
 }
-export async function GET(req) {
-	const { folder, fullPath } = getPath(req);
-	await validateEnv(req);
+export async function GET(req, { params }) {
+	const { envName, category } = await params;
+	const filename = req.nextUrl.searchParams.get('filename');
+	const { folder, fullPath } = getPath(envName, category, filename);
+
+	await validateEnv(envName);
 	fs.ensureDir(folder);
 	const stats = await fs.stat(fullPath);
 	if (stats.isDirectory()) {
@@ -76,14 +83,17 @@ export async function GET(req) {
 	} else if (stats.isFile()) {
 		return Response.status(200).json({ type: 'file' });
 	} else {
-		return Response.status(404).json({
+		return new Response({
+			status: 404,
 			message: 'Файл не найден или поврежден',
 		});
 	}
 }
-export async function DELETE(req) {
-	const { fullPath } = getPath(req);
-	await validateEnv(req);
+export async function DELETE(req, { params }) {
+	const { envName, category } = await params;
+	const filename = req.nextUrl.searchParams.get('filename');
+	const { fullPath } = getPath(envName, category, filename);
+	await validateEnv(envName);
 	fs.unlinkSync(fullPath);
-	return Response.status(200).json({ status: 'файл удален' });
+	return Response.json({ status: 'файл удален' });
 }

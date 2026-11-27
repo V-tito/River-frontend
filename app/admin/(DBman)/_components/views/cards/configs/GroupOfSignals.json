@@ -1,14 +1,1 @@
-[
-    { "id": "name", 
-        "label": "Название:", 
-        "type": "text", 
-        "placeholder": "Буквы и цифры без пробелов",
-        "validation":{"required": "Пожалуйста, заполните это поле" }
-    },
-    { "id": "description", 
-        "label": "Описание:", 
-        "type": "textarea", 
-        "placeholder": "Развернутое описание группы",
-        "validation":{}
-    }
-    ]
+{"features":[]}

@@ -1,7 +1,7 @@
 'use client';
 import React, { useContext, useEffect, useState } from 'react';
-import styles from './form.module.css'; // Updated import path
-import Modal from '../modals/inlineModal';
+import styles from 'styles/form.module.css'; // Updated import path
+import Modal from '@/app/_components/inlineModal';
 import buttonStyles from '@/styles/buttonStyles.module.css';
 import configs from './configs';
 import { useForm } from 'react-hook-form';
@@ -10,7 +10,7 @@ import {
 	postHelper,
 	patchHelper,
 } from '@/lib/api_wrap/dataProcessingHelpers/postPatchHelpers';
-import formContext from './formContext';
+import { formContext } from './formContext';
 import fields from './fields';
 
 /**
@@ -38,8 +38,9 @@ const ManageEntityForm = ({ table, typ = 'post', prototype = null }) => {
 		currentWS,
 	} = useContext(formContext);
 	const config = configs[table];
+	console.debug('protos', prototype, defaultPrototype);
 	const defaults = preprocessPrototype(prototype ?? defaultPrototype);
-	console.debug('defaults in addform', defaults);
+	console.debug('parentNames in addform', parentNames);
 	const { register, handleSubmit, reset, resetDefaultValues, watch } = useForm({
 		defaultValues: defaults,
 	});
@@ -49,7 +50,14 @@ const ManageEntityForm = ({ table, typ = 'post', prototype = null }) => {
 
 	const onSubmit = async data => {
 		setError(null);
-		helper = typ == 'post' ? postHelper : patchHelper;
+		console.debug(
+			'sending data',
+			data,
+			'from entity man, currentWS',
+			currentWS
+		);
+		const helper = typ == 'post' ? postHelper : patchHelper;
+		console.debug('helper is', helper, 'typ is', typ);
 		try {
 			await helper(data, table, currentWS);
 			afterSubmit();
@@ -69,20 +77,21 @@ const ManageEntityForm = ({ table, typ = 'post', prototype = null }) => {
 
 	return (
 		<form onSubmit={handleSubmit(onSubmit)} className={styles.form}>
-			{config.map(field => (
-				<div key={field.id}>
-					<label className={styles.label} htmlFor={field.id}>
-						{field.label}
-					</label>
-					{fields[field.type]({
-						field,
-						register,
-						watchers,
-						options:
-							fields.type == 'select' ? (parentNames?.[field.id] ?? []) : [],
-					})}
-				</div>
-			))}
+			{config.map(field => {
+				const FieldComp = fields[field.type];
+				console.debug('field comp', FieldComp, 'field type', field.type);
+				const options =
+					field.type == 'select' ? (parentNames?.[field.id] ?? []) : [];
+				const props = { field, register, watchers, options };
+				return (
+					<div key={field.id}>
+						<label className={styles.label} htmlFor={field.id}>
+							{field.label}
+						</label>
+						<FieldComp {...props} />
+					</div>
+				);
+			})}
 			<div className={buttonStyles.buttons}>
 				<button
 					type="submit"
