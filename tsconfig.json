@@ -24,7 +24,7 @@
         "./lib/api_wrap/dataProcessingHelpers/*"
       ],
       "hooks/*":[
-        "./lib/hooks"
+        "./lib/hooks/*"
       ],
       "commandHooks/*":[
         "./lib/hooks/command/*"

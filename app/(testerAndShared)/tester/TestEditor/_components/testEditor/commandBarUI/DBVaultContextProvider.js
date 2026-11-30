@@ -1,6 +1,6 @@
 'use client';
 import PropTypes from 'prop-types';
-import { getTestList } from '@/lib/api_wrap/fileAPI';
+import { getTestList } from 'TesterFilesAPI';
 import React, { createContext, useEffect, useState } from 'react';
 
 export const DBVaultContext = createContext();
@@ -27,7 +27,9 @@ const DBVaultContextProvider = ({ setError, children }) => {
 					throw new Error(`Ошибка сети ${response.status}`);
 				}
 				const conf = await response.json();
-				const sulResponse = await fetch(`/api/getSulSignalTables/${envName}`);
+				const sulResponse = await fetch(
+					`/api/getSignalTables/${envName}?sul=true`
+				);
 				const sulConf = await sulResponse.json();
 				if (!response.ok) {
 					throw new Error(`Ошибка сети ${response.status}`);

@@ -3,8 +3,9 @@
   grid-template-rows: minmax(300px,75vh) minmax(100px,15vh);
   min-height: 400px;
   max-height: 100vh;
-  height: min-content;
+  height: fit-content;
   margin-right: 20px;
+  overflow-y: hidden;
 }
 .workbench {
   display: flex;

@@ -9,10 +9,9 @@ export async function GET(request, { params }) {
 		const result = await fetchAllSignalsInTheEnv(envName, sortedSignals, sul);
 		return Response.json(result);
 	} catch (err) {
-		if (err instanceof Error) {
-			return new Response({ status: 500, message: err.message });
-		} else {
-			return new Response({ status: 500, message: String(err) });
-		}
+		return Response.json(
+			{ message: err.message ?? String(err) },
+			{ status: 500 }
+		);
 	}
 }

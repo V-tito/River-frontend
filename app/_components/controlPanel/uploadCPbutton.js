@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import OpenLocalFileModal from '../modals/openLocalFileModal';
-import { postCP } from '@/lib/api_wrap/fileAPI';
+import OpenLocalFileModal from '../fsControls/openLocalFileModal';
+import { postCP } from 'TesterFilesAPI';
 export default function UploadCPbutton({ envName, initCPs }) {
 	const [uploadError, setUploadError] = useState(null);
 	const handleFileUpload = async (e, file) => {

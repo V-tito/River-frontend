@@ -1,4 +1,4 @@
-[{
+{
 "name":"Имя",
 "description":"Описание",
 "address":"Адрес",
@@ -11,4 +11,4 @@
 "comport":"Порт",
 "turnedOnStatusName":"Активное состояние",
 "turnedOffStatusName":"Неактивное состояние"
-}]
+}

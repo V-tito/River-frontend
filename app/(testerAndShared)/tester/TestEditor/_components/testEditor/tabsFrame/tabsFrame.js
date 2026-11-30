@@ -1,4 +1,4 @@
-import styles from './tabHeaderStyles.module.css';
+import styles from './tabsFrame.module.css';
 import TabHeader from './tabHeader';
 import AddTabButton from './addTabButton';
 import ExecControls from './execControls';
@@ -11,6 +11,7 @@ export default function TabsFrame({
 	setCurrentTabId,
 	deleteTab,
 	addTab,
+	children,
 }) {
 	return (
 		<div className={styles.tabs}>
@@ -33,7 +34,7 @@ export default function TabsFrame({
 				)}
 				<AddTabButton addTab={addTab}></AddTabButton>
 			</div>
-			{children}
+			<div className={styles.tab}>{children}</div>
 		</div>
 	);
 }

@@ -15,6 +15,7 @@ import PropTypes from 'prop-types';
 )}*/
 const StateIndicator = memo(function StateIndicator({
 	on,
+	bool = true,
 	turnedOnStatusName,
 	turnedOffStatusName,
 	lastCheckTime = null,
@@ -22,25 +23,29 @@ const StateIndicator = memo(function StateIndicator({
 }) {
 	return (
 		<div className="flex flex-row">
-			<div
-				className={`${styles.indicator} ${
-					on == undefined || on < 0
-						? styles.error
-						: on != 0
-							? styles.active
-							: styles.inactive
-				}`}
-			></div>
+			{bool && (
+				<div
+					className={`${styles.indicator} ${
+						on == undefined || on < 0
+							? styles.error
+							: on != 0
+								? styles.active
+								: styles.inactive
+					}`}
+				/>
+			)}
 
 			<span className={styles.indicatorLabel}>
 				{on == undefined || on < 0
 					? unknownStatusName
-					: on == 1
-						? turnedOnStatusName
-						: turnedOffStatusName}
+					: bool
+						? on != 0
+							? turnedOnStatusName
+							: turnedOffStatusName
+						: String(on)}
 			</span>
 			<span className={styles.indicatorLabel}>
-				{lastCheckTime == null ? '' : <p>Сигнал получен в {lastCheckTime}</p>}
+				{lastCheckTime != null && <p>Сигнал получен в {lastCheckTime}</p>}
 			</span>
 		</div>
 	);

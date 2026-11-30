@@ -5,11 +5,11 @@ import React, { useContext, useEffect } from 'react';
 //styling
 import { Copy } from '@deemlol/next-icons';
 import styles from './commandBar.module.css';
-import colorStyles from '../commandStatusColors.module.css';
+import colorStyles from '../../commandStatusColors.module.css';
 import buttonStyles from '@/styles/buttonStyles.module.css';
 //contexts
 import { DBVaultContext } from './DBVaultContextProvider.js';
-import { ErrorIDsContext } from '../editorTabs.js';
+import { ErrorIDsContext } from '../contexts/errorIDsContext';
 import { MouseContext } from '../../mouseContext.js';
 //hooks
 import { useCommandHooks } from '@/lib/hooks/editorTabHooks/useCommandHooks';

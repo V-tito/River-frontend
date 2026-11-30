@@ -1,14 +1,14 @@
 import fs from 'fs-extra';
-import { IncomingForm } from 'formidable';
 import path from 'path';
-import { validateEnv, getPath } from '../utils';
-export const config = {
-	runtime: 'nodejs',
-	api: {
-		bodyParser: false, // Disable body parsing to handle file upload
-	},
-};
-
+import { validateEnv, getPath, makeErrorResponse } from '../utils';
+import { NextRequest } from 'next/server';
+import writeFile from 'write-file-atomic';
+/**
+ *
+ * @param {NextRequest} req
+ * @param {*} param1
+ * @returns
+ */
 export async function POST(req, { params }) {
 	const { envName, category } = await params;
 	const filename = req.nextUrl.searchParams.get('filename');
@@ -18,7 +18,7 @@ export async function POST(req, { params }) {
 		console.debug('started processing form');
 		/*const data = await req.arrayBuffer();
 			await writeFile(fullPath, data);*/
-		const form = new IncomingForm();
+		/*const form = new IncomingForm();
 		console.debug('inited form');
 		form.keepExtensions = true;
 		console.debug('inited form extensions');
@@ -32,25 +32,22 @@ export async function POST(req, { params }) {
 			file.newFilename = 'rivertmp' + crypto.randomUUID();
 			file.filepath = path.join(folder, file.newFilename);
 		});
-		const [fields, files] = await form.parse(req);
-		console.debug('no err parsing');
-		console.debug('files', files.file);
-
-		// Move the file to the desired location
-		for (const file of files.file) {
-			const oldPath = file.filepath;
-			console.debug('ol path', oldPath);
-			const newPath = path.join(folder, file.originalFilename);
-			console.debug('new path', newPath);
-			fs.rename(oldPath, newPath, err => {
-				if (err) {
-					return new Response({
-						status: 500,
-						message: `Не удалось сохранить файл ${file.originalFilename}`,
-					});
-				}
-			});
-		}
+		//
+		const [fields, files] = await form.parse(req);*/
+		const formData = await req.formData();
+		const file = formData.get('file');
+		const bytes = await file.arrayBuffer();
+		const buffer = Buffer.from(bytes);
+		const newPath = path.join(folder, file.name);
+		console.debug('new path', newPath);
+		writeFile(newPath, buffer, err => {
+			if (err) {
+				return makeErrorResponse(
+					500,
+					`Не удалось сохранить файл ${file.originalFilename}`
+				);
+			}
+		});
 		const dir = path.dirname(folder);
 		console.debug('dir', dir);
 		const dirFd = await fs.open(dir, 'r+');
@@ -59,34 +56,30 @@ export async function POST(req, { params }) {
 		console.debug('renamed');
 		return Response.json({ message: 'файл(ы) загружен(ы)' });
 	} catch (err) {
-		return new Response({
-			status: 500,
-			message: err.message ?? 'Не удалось сохранить файл',
-		});
+		return makeErrorResponse(500, err.message ?? 'Не удалось сохранить файл');
 	}
 }
 export async function GET(req, { params }) {
 	const { envName, category } = await params;
 	const filename = req.nextUrl.searchParams.get('filename');
-	const { folder, fullPath } = getPath(envName, category, filename);
-
-	await validateEnv(envName);
+	const getpath = getPath(envName, category, filename);
+	if (getpath?.status) return getpath;
+	const { folder, fullPath } = getpath;
+	const venv = await validateEnv(envName);
+	if (venv) return venv;
 	fs.ensureDir(folder);
 	const stats = await fs.stat(fullPath);
 	if (stats.isDirectory()) {
 		const files = await fs.readdir(fullPath, { withFileTypes: true });
 		const filesFiltered = files.filter(entry => entry.isFile());
-		return Response.status(200).json({
+		return Response.json({
 			type: 'directory',
 			files: filesFiltered,
 		});
 	} else if (stats.isFile()) {
-		return Response.status(200).json({ type: 'file' });
+		return Response.json({ type: 'file' });
 	} else {
-		return new Response({
-			status: 404,
-			message: 'Файл не найден или поврежден',
-		});
+		return makeErrorResponse(404, 'Файл не найден или поврежден');
 	}
 }
 export async function DELETE(req, { params }) {

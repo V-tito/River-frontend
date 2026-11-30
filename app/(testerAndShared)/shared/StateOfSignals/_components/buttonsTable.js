@@ -1,4 +1,4 @@
-import styles from './stateTable.module.css';
+import styles from '../../_components/stateTable.module.css';
 import StateButton from './stateButton';
 import React from 'react';
 import PropTypes from 'prop-types';

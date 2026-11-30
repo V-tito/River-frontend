@@ -1,22 +1,13 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import styles from './dataTable.module.css';
 import AlterModal from '../../../../../../components/modals/alterModal';
 import PropTypes from 'prop-types';
+import config from './parseHeaders.json';
 const DataTable = ({ data, kind }) => {
-	const [config, setConfig] = useState({});
 	const aliases = {
 		isOutput: { true: 'Исходящий', false: 'Входящий' },
 		isStraight: { true: 'Прямой', false: 'Инвертированный' },
 	};
-	useEffect(() => {
-		const fetchConfig = async () => {
-			const response = await fetch('/api/parse_headers');
-			const conf = await response.json();
-			setConfig(conf[0]);
-		};
-
-		fetchConfig();
-	}, []);
 	return (
 		<table className={styles.table}>
 			<thead>

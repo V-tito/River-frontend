@@ -128,6 +128,11 @@ export function useTabManager(scheme: string) {
 	}, [clearData]);
 
 	const initTabs = useCallback(
+		/**
+		 *
+		 * @param files a list of filenames to be fetched, or a single filename, or a null (the param was used when there was a vault manager inside the web interface, which was then cut as redundant)
+		 * @returns promise of a list of errors
+		 */
 		async (files: Array<string> | string | null) => {
 			console.debug('entered init tabs');
 			const fileErrors = [] as Array<string>;

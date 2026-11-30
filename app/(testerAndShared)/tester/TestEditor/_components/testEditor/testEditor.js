@@ -63,7 +63,7 @@ const TestEditor = ({ envName, appendToLog }) => {
 		const init = async () => {
 			if (!hasInitialized.current) {
 				try {
-					const promise = initTabs(filepath);
+					const promise = initTabs();
 					setLoading(false);
 					hasInitialized.current = true;
 					const errors = await promise;
@@ -109,39 +109,42 @@ const TestEditor = ({ envName, appendToLog }) => {
 	};
 	if (loading) return <p>Загрузка...</p>;
 	return (
-		<TabsFrame
-			execBlock={execBlock}
-			runAll={runAll}
-			stopAll={stopAll}
-			tabs={tabs}
-			currentTabId={currentTabId}
-			setCurrentTabId={setCurrentTabId}
-			deleteTab={deleteTab}
-			addTab={addTab}
-		>
-			<ErrorIDsProvider
-				errorIDs={currentTabId ? tabs[currentTabId].errorIDs : []}
-				setErrorIDs={setCurrentTabErrorIDs}
+		<div className="flex flex-col w-full">
+			<TabsFrame
+				execBlock={execBlock}
+				runAll={runAll}
+				stopAll={stopAll}
+				tabs={tabs}
+				currentTabId={currentTabId}
+				setCurrentTabId={setCurrentTabId}
+				deleteTab={deleteTab}
+				addTab={addTab}
 			>
-				<EnvProvider envName={envName}>
-					<EditBlockProvider
-						blockEditing={
-							currentTabId ? tabs[currentTabId].isBeingExecuted : false
-						}
-					>
-						<CurrentCommandProvider
-							current={tabs?.[currentTabId]?.commandInExecution ?? -1}
+				<ErrorIDsProvider
+					errorIDs={currentTabId ? tabs[currentTabId].errorIDs : []}
+					setErrorIDs={setCurrentTabErrorIDs}
+				>
+					<EnvProvider envName={envName}>
+						<EditBlockProvider
+							blockEditing={
+								currentTabId ? tabs[currentTabId].isBeingExecuted : false
+							}
 						>
-							<SortableBarEditor
-								script={currentTabId ? tabs[currentTabId].content : []}
-								setScript={updateTabContent}
-								setErrorIDs={setCurrentTabErrorIDs}
-								setError={setPollingError}
-							/>
-						</CurrentCommandProvider>
-					</EditBlockProvider>
-				</EnvProvider>
-			</ErrorIDsProvider>
+							<CurrentCommandProvider
+								current={tabs?.[currentTabId]?.commandInExecution ?? -1}
+							>
+								<SortableBarEditor
+									script={currentTabId ? tabs[currentTabId].content : []}
+									setScript={updateTabContent}
+									setErrorIDs={setCurrentTabErrorIDs}
+									setError={setPollingError}
+									envName={envName}
+								/>
+							</CurrentCommandProvider>
+						</EditBlockProvider>
+					</EnvProvider>
+				</ErrorIDsProvider>
+			</TabsFrame>
 			<div className={styles.buttonGroups}>
 				<ExecCurrentButtons
 					executeTabScript={executeTabScript}
@@ -162,7 +165,7 @@ const TestEditor = ({ envName, appendToLog }) => {
 					envName={envName}
 				></FileManager>
 			</div>
-		</TabsFrame>
+		</div>
 	);
 };
 export default TestEditor;

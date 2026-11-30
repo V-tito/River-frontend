@@ -3,13 +3,13 @@ import CPset from './CPset';
 import CPget from './CPget';
 
 import headerStyles from '@/styles/headerStyles.module.css';
-import ChooseCP from '../chooseCP';
+import ChooseCP from '@/app/_components/controlPanel/chooseCP';
 import { useGlobal } from '@/app/GlobalState';
-import { useCPManager } from '../../../utils/hooks/useCPmanager/useCPmanager';
+import { useCPManager } from 'hooks/useCPmanager/useCPmanager';
 import CPload from './CPload';
-import StyledGrid from '../styledGrid';
-import useGetterStatetable from '@/lib/hooks/useGetterStateTable';
-import UploadCPbutton from '../uploadCPbutton';
+import StyledGrid from '@/app/_components/controlPanel/styledGrid';
+import useGetterStatetable from 'hooks/useGetterStateTable';
+import UploadCPbutton from '@/app/_components/controlPanel/uploadCPbutton';
 
 function useSetterInit(validSettersRef) {
 	const [setterInit, setsetterInit] = useState({});

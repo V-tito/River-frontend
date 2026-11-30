@@ -3,7 +3,7 @@ import styles from '../commandBar.module.css';
 import inputStyles from '@/styles/inputStyles.module.css';
 //hooks,contexts,helpers
 import { CommandBarHelpers } from '@/lib/hooks/command/commandBarHelpers';
-import { BarContext } from '../DBVaultContextProvider';
+import { DBVaultContext } from '../DBVaultContextProvider.js';
 
 const { isSetter } = CommandBarHelpers;
 const CheckIfSigsAreNotUndef = (command, sigsByGroup) => {
@@ -26,7 +26,7 @@ export default function SelectGroupAndSignal({
 	updateAction,
 	disabled,
 }) {
-	const { sigsByGroup } = useContext(BarContext);
+	const { sigsByGroup } = useContext(DBVaultContext);
 	const listOfSignals = CheckIfSigsAreNotUndef(command, sigsByGroup)
 		? isSetter(command)
 			? sigsByGroup[command.group].outputs

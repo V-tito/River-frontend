@@ -1,4 +1,4 @@
-import styles from '../controlPanel.module.css';
+import styles from 'styles/controlPanel.module.css';
 import Image from 'next/image';
 
 export default function StyledIcon({
@@ -27,7 +27,7 @@ export default function StyledIcon({
 			<Image
 				src={
 					disabled
-						? icon_.disabled
+						? icon_?.disabled
 						: on == undefined || error || on == -1
 							? icon_.error
 							: on > 0

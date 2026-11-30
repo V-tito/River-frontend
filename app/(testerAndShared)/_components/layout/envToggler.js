@@ -1,4 +1,4 @@
-import styles from '@/components/forStatePages/envToggler.module.css';
+import styles from './envToggler.module.css';
 import buttonStyles from '@/styles/buttonStyles.module.css';
 import { toggleEnv } from '@/lib/api_wrap/protocol';
 import { useGlobal } from '@/app/GlobalState';

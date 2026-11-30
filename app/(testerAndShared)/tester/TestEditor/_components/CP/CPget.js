@@ -1,4 +1,4 @@
-import icons from '../icons';
+import icons from '@/icons/CP';
 import StyledIcon from './styledIcon';
 /**
  * generates CP get selement for panel in test mode only (for the time being)
@@ -6,7 +6,7 @@ import StyledIcon from './styledIcon';
  */
 function CPget({ specs, style, onTable, envOn }) {
 	console.debug('mounted getter with specs', specs, 'onTable', onTable);
-	const { signal, valid } = specs;
+	const { signal, valid, type } = specs;
 	const { icon, width, height, position } = style;
 	const { name } = signal;
 	let on = -1,
@@ -21,7 +21,7 @@ function CPget({ specs, style, onTable, envOn }) {
 	const icon_ = icons.getter[icon];
 	return (
 		<StyledIcon
-			icon_={icon_}
+			icon_={icon_ ?? icons[type].default}
 			on={on}
 			error={error}
 			signal={signal}

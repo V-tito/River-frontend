@@ -4,10 +4,10 @@ import styles from 'styles/modal.module.css';
 import buttonStyles from 'styles/buttonStyles.module.css';
 import inputStyles from 'styles/inputStyles.module.css';
 import headerStyles from 'styles/headerStyles.module.css';
-import Modal from '../../app/_components/inlineModal';
+import Modal from '@/app/_components/inlineModal';
 import PropTypes from 'prop-types';
 import { Upload, Save, Download, FilePlus } from '@deemlol/next-icons';
-import { postTest } from '@/lib/api_wrap/fileAPI';
+import { postTest } from 'TesterFilesAPI';
 const SaveFromEditorToServerModal = ({ formData, initName = null, scheme }) => {
 	const [filename, setFilename] = useState(
 		initName

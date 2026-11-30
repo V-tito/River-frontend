@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import SaveFromEditorToServerModal from './saveFromEditorToServerModal';
-import OpenLocalFileModal from '../../../../../_components/openLocalFileModal';
+import OpenLocalFileModal from '@/app/_components/fsControls/openLocalFileModal';
 import FileChooser from './fileChooserForEditor';
-import DownloadButton from '../../../../../_components/downloadButton';
-import styles from './editorButtonGroup.module.css';
+import DownloadButton from '@/app/_components/fsControls/downloadButton';
+import styles from '../editorButtonGroup.module.css';
 import { Upload } from '@deemlol/next-icons';
 import PropTypes from 'prop-types';
 /**

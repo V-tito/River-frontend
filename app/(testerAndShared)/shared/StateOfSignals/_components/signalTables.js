@@ -1,9 +1,9 @@
 import IndicatorsTable from '../../_components/indicatorsTable';
 import SulSigsTable from './sulSigsTable';
 import ButtonsTable from './buttonsTable';
-import styles from './stateTable.module.css';
+import styles from '../../_components/stateTable.module.css';
 import React, { useState } from 'react';
-import headerStyles from '@/styles/headerStyles.module.css';
+import headerStyles from 'styles/headerStyles.module.css';
 import PropTypes from 'prop-types';
 const SignalTables = ({ data, group }) => {
 	const [isOpen, setIsOpen] = useState(false);

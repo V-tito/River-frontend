@@ -1,8 +1,9 @@
 import styles from './stateTable.module.css';
 import StateIndicator from '../../_components/stateIndicator';
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { useGlobal } from '../../../GlobalState';
 import PropTypes from 'prop-types';
+import useGetterStateTable from 'hooks/useGetterStateTable';
 /**
  * more of a legasy component, renders a table depicting state of all passed in data signals
  * or whether there is a connection to passed boards (mode depends on "board" prop).
@@ -12,11 +13,12 @@ import PropTypes from 'prop-types';
 const IndicatorsTable = ({ data, board, sul = false }) => {
 	const { currentWS, setPollingError, envOn } = useGlobal();
 	const dataRef = useRef([]);
+	const onRef = useRef(false);
 	dataRef.current = Array.isArray(data) ? data : [data];
 	useEffect(() => {
 		onRef.current = envOn;
 	});
-	const { getterStates, loadingTable, resetPolling } = useGetterStatetable(
+	const { getterStates, loadingTable, resetPolling } = useGetterStateTable(
 		currentWS,
 		onRef,
 		dataRef,

@@ -3,10 +3,10 @@ import PropTypes from 'prop-types';
 import React, { useContext } from 'react';
 import styles from '../commandBar.module.css';
 import inputStyles from '@/styles/inputStyles.module.css';
-import { BarContext } from '../DBVaultContextProvider';
+import { DBVaultContext } from '../DBVaultContextProvider';
 
 export default function SetAll({ command, fieldName, updateAction, disabled }) {
-	const { inputsByBoard } = useContext(BarContext);
+	const { inputsByBoard } = useContext(DBVaultContext);
 	console.debug('inputs by board in setAll');
 	const channels = [];
 	for (let i = 0; i < 32; i++) {

@@ -12,7 +12,7 @@ const NavigationBar = () => {
 	console.debug('nav config', config);
 	const sharedConf = navConfigs.shared;
 	const jointConf = {
-		common: [...config.common, ...sharedConf.common],
+		common: [...sharedConf.common, ...config.common],
 		envDependent: [...config.envDependent, ...sharedConf.envDependent],
 	};
 	console.debug('nav joint conf', jointConf);

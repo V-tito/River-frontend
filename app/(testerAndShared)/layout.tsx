@@ -1,3 +1,4 @@
+'use client';
 import React from 'react';
 import Sidebar from '../_components/layout/sidebar';
 import MainContainer from '../_components/layout/mainContainer';
@@ -8,8 +9,8 @@ export default function AdminLayout({
 }: Readonly<{
 	children: React.ReactNode;
 }>) {
-	const { setNavConf } = useGlobal();
-	setNavConf('tester');
+	const { setNavProfile } = useGlobal();
+	setNavProfile('tester');
 	return (
 		<>
 			<Sidebar>

@@ -3,8 +3,11 @@
 import PropTypes from 'prop-types';
 import React, { useState } from 'react';
 import BarContextProvider from './DBVaultContextProvider';
-import { DragDropProvider, useSortable } from '@dnd-kit/react';
+import { DragDropProvider } from '@dnd-kit/react';
+import { useSortable } from '@dnd-kit/react/sortable';
 import buttonStyles from '@/styles/buttonStyles.module.css';
+import CommandBar from './commandBar';
+import { useCommandHooks } from '@/lib/hooks/editorTabHooks/useCommandHooks';
 
 const SortableBar = ({ script, setScript, id, index, blockEditing }) => {
 	const { ref } = useSortable({ id, index });
@@ -18,8 +21,14 @@ const SortableBar = ({ script, setScript, id, index, blockEditing }) => {
 		</li>
 	);
 };
-const SortableBarEditor = ({ script, setScript, setErrorIDs, setError }) => {
-	const { addCommandToScript } = hooks;
+const SortableBarEditor = ({
+	script,
+	setScript,
+	setErrorIDs,
+	setError,
+	envName,
+}) => {
+	const { addCommandToScript } = useCommandHooks(setScript, envName);
 	console.info('mounted SortableBarEditor component');
 	const [version, setVersion] = useState(0);
 	return (

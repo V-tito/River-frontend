@@ -15,9 +15,10 @@ export async function GET(req, { params }) {
 	} catch (err) {
 		console.debug('error in sigs for tests', err);
 		if (err instanceof Error) {
-			return new Response({ status: 500, message: err.message });
-		} else {
-			return new Response({ status: 500, message: String(err) });
+			return Response.json(
+				{ message: err.message ?? String(err) },
+				{ status: 500 }
+			);
 		}
 	}
 }

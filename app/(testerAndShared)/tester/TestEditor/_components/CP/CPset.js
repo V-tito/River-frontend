@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import styles from '../controlPanel.module.css';
-import icons from '../icons';
+import icons from '@/icons/CP';
 import { setSignalState } from '@/lib/api_wrap/protocol.js';
 import StyledIcon from './styledIcon';
 
@@ -17,7 +16,7 @@ function CPset({
 	envOn,
 	writeLog,
 }) {
-	const { signal, default_, valid } = specs;
+	const { signal, default_, valid, type } = specs;
 	const { icon, width, height, position } = style;
 	const { parentGroup, name } = signal;
 	const [on, setOn] = useState(-1);
@@ -81,7 +80,7 @@ function CPset({
 			disabled={disabled}
 		>
 			<StyledIcon
-				icon_={icon_}
+				icon_={icon_ ?? icons[type].default}
 				on={on}
 				error={on == -1}
 				signal={signal}

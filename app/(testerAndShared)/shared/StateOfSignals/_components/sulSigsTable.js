@@ -1,5 +1,5 @@
-import styles from './stateTable.module.css';
-import SulSigIndicator from './SulSigIndicator';
+import styles from '../../_components/stateTable.module.css';
+import StateIndicator from '../../../_components/stateIndicator';
 import React, { useState, useEffect } from 'react';
 import { useGlobal } from '../../../../GlobalState';
 import PropTypes from 'prop-types';
@@ -97,13 +97,14 @@ const SulSigsTable = ({ data, group = null }) => {
 						<tr key={item.id}>
 							<td className={`${styles.td} ${styles.namer}`}>{item.name}</td>
 							<td className={styles.td}>
-								<SulSigIndicator
+								<StateIndicator
 									on={allStates[item.name].on}
+									bool={false}
 									turnedOnStatusName={item.turnedOnStatusName}
 									turnedOffStatusName={item.turnedOnStatusName}
 									lastCheckTime={allStates[item.name].checked}
 									//todo change to proper naming
-								></SulSigIndicator>
+								/>
 							</td>
 						</tr>
 					))

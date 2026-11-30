@@ -3,15 +3,20 @@ import React, { useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
 import styles from './testUI.module.css';
 import { MouseProvider } from './mouseContext';
+import { useTesterLog } from 'hooks/useTesterLog';
+import CPview from './CP/CPview';
+import TestEditor from './testEditor/testEditor';
+import LogView from './log/logView';
 const TestUI = ({ envName }) => {
 	const [isClient, setIsClient] = useState(false);
+	const [isHovered, setIsHovered] = useState();
+	const [commandInExecution, setCommandInExecution] = useState(-1);
+	const { log, appendResultToLog, stringifyResult } = useTesterLog();
 	useEffect(() => {
 		setIsClient(true);
 	}, []);
 	if (!isClient) return <p>Загрузка...</p>;
-	const [isHovered, setIsHovered] = useState();
-	const [commandInExecution, setCommandInExecution] = useState(-1);
-	const { log, appendResultToLog, stringifyResult } = useTesterLog();
+
 	return (
 		<div className={styles.main}>
 			<MouseProvider

@@ -5,7 +5,7 @@ import inputStyles from '@/styles/inputStyles.module.css';
 import styles from '../commandBar.module.css';
 //hooks & contexts
 import { CommandBarHelpers } from '@/lib/hooks/command/commandBarHelpers';
-import { BarContext } from '../DBVaultContextProvider';
+import { DBVaultContext } from '../DBVaultContextProvider';
 
 const { translateFields } = CommandBarHelpers;
 const CheckIfSigsAreNotUndef = (command, sigsByGroup) => {
@@ -72,7 +72,7 @@ export default function SingleSignalValueInput({
 	updateAction,
 	disabled,
 }) {
-	const { sigsByGroup } = useContext(BarContext);
+	const { sigsByGroup } = useContext(DBVaultContext);
 	const isRadio =
 		command.signalSubtype == 'SulSignal'
 			? !sigsByGroup[command.group].sulSigs.find(

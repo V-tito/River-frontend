@@ -1,7 +1,7 @@
 'use client';
 import React, { useState, useEffect } from 'react';
 import Modal from '../../../../_components/inlineModal';
-import styles from './stateButton.module.css';
+import styles from '../../_components/stateTable.module.css';
 import PropTypes from 'prop-types';
 import { useGlobal } from '../../../../GlobalState';
 import { setSignalState, getSignalState } from '@/lib/api_wrap/protocol';
