@@ -7,6 +7,7 @@ import { useGlobal } from '../../../GlobalState';
 const TesterPage = () => {
 	const { currentWS } = useGlobal();
 	console.info('entered TestEditor page');
-	return <TestUI envName={currentWS.name}></TestUI>;
+	if (!currentWS?.name) return;
+	return <TestUI envName={currentWS?.name}></TestUI>;
 };
 export default TesterPage;

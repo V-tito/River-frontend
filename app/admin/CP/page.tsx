@@ -6,6 +6,7 @@ import CPeditor from './_components/editingMode/CPeditor';
 const CP = () => {
 	const { currentWS, setPollingError } = useGlobal();
 	console.debug('cws in cp', currentWS);
+	if (!currentWS?.name) return;
 	return (
 		<div>
 			<h1 className={headerStyles.sectionHeader}>

@@ -9,8 +9,6 @@ export default function AdminLayout({
 }: Readonly<{
 	children: React.ReactNode;
 }>) {
-	const { setNavProfile } = useGlobal();
-	setNavProfile('tester');
 	return (
 		<>
 			<Sidebar>
