@@ -23,7 +23,8 @@ const IndicatorsTable = ({ data, board, sul = false }) => {
 		onRef,
 		dataRef,
 		setPollingError,
-		board
+		board,
+		sul
 	);
 	useEffect(() => {
 		dataRef.current = Array.isArray(data) ? data : [data];

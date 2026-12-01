@@ -1,11 +1,4 @@
-import {
-	useState,
-	useCallback,
-	useRef,
-	Ref,
-	RefObject,
-	useEffect,
-} from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import { usePersistentData } from '@/lib/hooks/usePersistentData';
 export interface Result {
 	id: string;
