@@ -21,6 +21,9 @@ const StateIndicator = memo(function StateIndicator({
 	lastCheckTime = null,
 	unknownStatusName = 'Ошибка при получении состояния',
 }) {
+	const checktext = lastCheckTime
+		? '\nСигнал получен в ' + String(lastCheckTime)
+		: '';
 	return (
 		<div className="flex flex-row">
 			{bool && (
@@ -34,19 +37,15 @@ const StateIndicator = memo(function StateIndicator({
 					}`}
 				/>
 			)}
-
-			<span className={styles.indicatorLabel}>
-				{on == undefined || on < 0
+			<p className={styles.indicatorLabel}>
+				{(on == undefined || on < 0
 					? unknownStatusName
 					: bool
 						? on != 0
 							? turnedOnStatusName
 							: turnedOffStatusName
-						: String(on)}
-			</span>
-			<span className={styles.indicatorLabel}>
-				{lastCheckTime != null && <p>Сигнал получен в {lastCheckTime}</p>}
-			</span>
+						: String(on)) + checktext}
+			</p>
 		</div>
 	);
 });

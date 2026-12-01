@@ -1,10 +1,7 @@
 import AddFromFileModal from '../forms/addFromFileForm.js';
-const EnvUpload = ({ currentEnv }) => {
+const EnvUpload = () => {
 	return (
-		<AddFromFileModal
-			currentEnv={currentEnv}
-			buttonLabel="Создать рабочее пространство из файла"
-		></AddFromFileModal>
+		<AddFromFileModal buttonLabel="Создать рабочее пространство из файла"></AddFromFileModal>
 	);
 };
 export default EnvUpload;

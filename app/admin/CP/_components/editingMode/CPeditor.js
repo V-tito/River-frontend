@@ -90,7 +90,7 @@ export default function CPeditor({ envName, setPollingError }) {
 					throw new Error(`Ошибка сети ${response.status}`);
 				}
 				const sulResponse = await fetch(
-					`/api/getSignalTables/${envName}??sul=true&sortedSignals=true`
+					`/api/getSignalTables/${envName}?sul=true&sortedSignals=true`
 				);
 				const sulConf = await sulResponse.json();
 				if (!sulResponse.ok) {

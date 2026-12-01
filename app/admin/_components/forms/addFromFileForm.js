@@ -152,8 +152,8 @@ const addFromFileForm = ({ table = null, buttonLabel }) => {
 		<div>
 			<OpenLocalFileModal
 				uploadAction={(e, file) => uploadAction(e, file)}
-				displayedLabel={buttonLabel}
-				label={buttonLabel}
+				title={buttonLabel}
+				buttonLabel={buttonLabel}
 				uploadError={readerError}
 				closeAfter={false}
 				reloadOnClose={true}

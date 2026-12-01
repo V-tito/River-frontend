@@ -47,6 +47,7 @@ export const convertEntry = (entry: entryGen) => {
 
 	return res as unknown as CPentry;
 };
+const defaultSize = 500;
 export const makeCPfromContents = (
 	name: string,
 	contents: Array<entryGen> = [],
@@ -57,11 +58,11 @@ export const makeCPfromContents = (
 	const minWidth =
 		convertedContents.reduce((maxX, elem) => {
 			return maxX > elem?.style?.position?.x ? maxX : elem?.style?.position?.x;
-		}, 0) + defaultSide;
+		}, 0) + defaultSize;
 	const minHeight =
 		convertedContents.reduce((maxY, elem) => {
 			return maxY > elem?.style?.position?.y ? maxY : elem?.style?.position?.y;
-		}, 0) + defaultSide;
+		}, 0) + defaultSize;
 	const height = style?.height
 		? String(style?.height).match(/\D/g) == null &&
 			Number(style?.height) > minHeight

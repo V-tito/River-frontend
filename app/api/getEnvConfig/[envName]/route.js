@@ -30,7 +30,7 @@ const processEnvConfig = async envName => {
 	if (Sul != null) delete Sul.id;
 	res.Env.Sul = [{ $: Sul }];
 	//fetch sigs
-	const sigs = await fetchAllSignalsInTheEnv(envName, false, false, false);
+	const sigs = await fetchAllSignalsInTheEnv(envName, false, false);
 	res.Env.TestSignals = [{}];
 	if ('list' in sigs)
 		res.Env.TestSignals[0].Signal = sigs.list.reduce((acc, item) => {
@@ -40,23 +40,24 @@ const processEnvConfig = async envName => {
 		}, []);
 	else res.Env.TestSignals[0].Signal = [];
 	//fetch Sulsigs
-	const Sulsigs = await fetchAllSignalsInTheEnv(envName, false, false, true);
+	const Sulsigs = await fetchAllSignalsInTheEnv(envName, false, true);
 	res.Env.SulSignals = [{}];
 	if ('list' in Sulsigs) {
 		res.Env.SulSignals[0].SulSignal = Sulsigs.list.reduce((acc, item) => {
 			if ('id' in item) delete item.id;
-			return [...acc, { $: item }];
+			return [...acc, { $: { ...item, parentSul: item.parentSul.name } }];
 		}, []);
 	} else res.Env.SulSignals[0].SulSignal = [];
 	return res;
 };
-export async function GET(req) {
-	const envconf = req.query.envName;
+export async function GET(req, { params }) {
+	const { envName } = await params;
 	try {
-		const result = await processEnvConfig(envconf);
+		const result = await processEnvConfig(envName);
 		var builder = new Builder();
 		var xml;
 		xml = builder.buildObject(result);
+		console.debug('xml', xml);
 		return Response.json({ content: xml });
 	} catch (err) {
 		return Response.json(

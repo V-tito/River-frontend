@@ -16,3 +16,9 @@
     background-color: var(--defaultred);;
     color: black;
 }
+.label {
+    word-break: normal;
+    place-self: center;
+    white-space: pre;
+
+  }

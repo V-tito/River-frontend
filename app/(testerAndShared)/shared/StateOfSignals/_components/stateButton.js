@@ -1,7 +1,7 @@
 'use client';
 import React, { useState, useEffect } from 'react';
 import Modal from '../../../../_components/inlineModal';
-import styles from '../../_components/stateTable.module.css';
+import styles from './stateButton.module.css';
 import PropTypes from 'prop-types';
 import { useGlobal } from '../../../../GlobalState';
 import { setSignalState, getSignalState } from '@/lib/api_wrap/protocol';
@@ -56,21 +56,24 @@ const StateButton = ({ sig, group }) => {
 	console.log('state', on, 'for sig', sig.id);
 	return (
 		<div>
-			<button
-				className={`${styles.stateButton} ${on == true ? styles.on : styles.off}`}
-				onClick={changeState}
-			>
-				{on == true ? 'Вкл.' : 'Выкл.'}
-			</button>
-			<p>
-				{on
-					? sig.isStraight
-						? sig.turnedOnStatusName
-						: sig.turnedOffStatusName
-					: sig.isStraight
-						? sig.turnedOffStatusName
-						: sig.turnedOnStatusName}
-			</p>
+			<div className="flex flex-row">
+				<button
+					className={`${styles.stateButton} ${on == true ? styles.on : styles.off}`}
+					onClick={changeState}
+				>
+					{on == true ? 'Вкл.' : 'Выкл.'}
+				</button>
+				<p className={styles.label}>
+					{' ' +
+						(on
+							? sig.isStraight
+								? sig.turnedOnStatusName
+								: sig.turnedOffStatusName
+							: sig.isStraight
+								? sig.turnedOffStatusName
+								: sig.turnedOnStatusName)}
+				</p>
+			</div>
 			<Modal state={error}>{error ? error.message : ''}</Modal>
 		</div>
 	);

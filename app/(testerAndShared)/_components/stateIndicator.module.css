@@ -11,8 +11,10 @@
     place-self: center;
   }
   .indicatorLabel {
-    word-break: keep-all;
+    word-break: normal;
     place-self: center;
+    white-space: pre;
+    text-align: center;
 
   }
   .active {

@@ -53,7 +53,7 @@ export async function checkExistence(
 	console.debug('params of CheckExistense', typ, name, group, envName);
 	let api,
 		type = typ == 'Env' ? 'Scheme' : typ; //the names mismatch between front and back; 'scheme is an old name for work environment
-	if (type == 'Signal') {
+	if (type == 'Signal' || type == 'SulSignal') {
 		if (group == null) {
 			throw new Error(`Не указана группа сигнала`);
 		}

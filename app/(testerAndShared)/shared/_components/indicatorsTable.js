@@ -19,18 +19,20 @@ const IndicatorsTable = ({ data, board, sul = false }) => {
 		onRef.current = envOn;
 	});
 	const { getterStates, loadingTable, resetPolling } = useGetterStateTable(
-		currentWS,
+		currentWS.name,
 		onRef,
 		dataRef,
 		setPollingError,
-		true
+		board
 	);
 	useEffect(() => {
 		dataRef.current = Array.isArray(data) ? data : [data];
 		resetPolling();
 	}, [data]);
 	if (loadingTable) return <p>Загрузка...</p>;
-
+	useEffect(() => {
+		console.debug('getterstates', getterStates);
+	}, [getterStates]);
 	return (
 		<table className={styles.table}>
 			<thead>
