@@ -34,7 +34,7 @@ const GroupList = () => {
 
 	return (
 		<div>
-			<h1 className={headerStyles.sectionHeader}>Список групп сигналов:</h1>
+			<h1 className={headerStyles.h1}>Список групп сигналов:</h1>
 			<FormContextProvider
 				defaultPrototype={{}}
 				afterSubmit={fetchView}

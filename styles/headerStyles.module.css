@@ -15,16 +15,26 @@
     word-wrap: break-word;
 
 }
-.sectionHeader{
+.h1{
   width: 100%;
   font-weight: bolder;
-  padding:10px 10px 0px;
+  padding:10px 5px 0px;
   color:var(--foreground);
   font-size: 1.75rem;
   line-height: 2rem;
   text-align: left;
   word-wrap: break-word;
 
+}
+.h2{
+  width: 100%;
+  font-weight: bolder;
+  padding:10px 5px 0px;
+  color:var(--foreground);
+  font-size: 1.5rem;
+  line-height: 2rem;
+  text-align: left;
+  word-wrap: break-word;
 }
 .mainHeader{
   width: 100%;
@@ -55,7 +65,7 @@
     border-right: 10px solid transparent;
     border-top: 10px solid var(--foreground);
     align-self: center;
-    margin:5px
+    margin:5px 0px 0px 0px
   }
   .fold{
     cursor:pointer

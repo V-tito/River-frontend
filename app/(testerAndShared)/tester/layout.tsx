@@ -1,5 +1,5 @@
 'use client';
-import React from 'react';
+import React, { useEffect } from 'react';
 
 import { useGlobal } from '../../GlobalState';
 
@@ -9,6 +9,8 @@ export default function AdminLayout({
 	children: React.ReactNode;
 }>) {
 	const { setNavProfile } = useGlobal();
-	setNavProfile('tester');
+	useEffect(() => {
+		setNavProfile('tester');
+	}, []);
 	return <>{children}</>;
 }

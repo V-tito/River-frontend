@@ -32,9 +32,7 @@ const Schemelist = () => {
 		);
 	return (
 		<div>
-			<h1 className={headerStyles.sectionHeader}>
-				Список рабочих пространств:
-			</h1>
+			<h1 className={headerStyles.h1}>Список рабочих пространств:</h1>
 			<FormContextProvider
 				defaultPrototype={{}}
 				afterSubmit={fetchView}

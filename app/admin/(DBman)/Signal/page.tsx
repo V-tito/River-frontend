@@ -4,7 +4,7 @@ import React, { useEffect, useState } from 'react';
 import DataView from '../_components/dataView';
 import { useGlobal } from '@/app/GlobalState';
 import headerStyles from '@/styles/headerStyles.module.css';
-import FoldableGroupHeader from './_components/foldableGroupHeader';
+import FoldableHeader from './_components/foldableHeader';
 import { fetchGroupsAndBoards } from '@/lib/api_wrap/dataProcessingHelpers/getHelpers';
 import FormContextProvider from '../_components/forms/formContext';
 import preprocessPrototype from './_utils/preprocessPrototype';
@@ -95,54 +95,56 @@ const SignalList = () => {
 			{groups.length > 0 &&
 				groups.map(group => (
 					<div key={group.id} className="w-full h-min">
-						<FoldableGroupHeader name={group.name}>
-							{data[group.name] ? (
-								<FormContextProvider
-									defaultPrototype={{ parentGroup: { name: group.name } }}
-									afterSubmit={fetchView}
-									parentNames={formNames}
-									preprocessPrototype={preprocessPrototype}
-									currentWS={currentWS}
-								>
-									<DataView
-										data={data[group.name]}
-										kind="Signal"
-										label={`сигналы группы ${group.name}`}
-									/>
-								</FormContextProvider>
-							) : (
-								pollingError && (
-									<p className={headerStyles.warning}>
-										Ошибка: {pollingError.message}
-									</p>
-								)
-							)}
-						</FoldableGroupHeader>
+						<FoldableHeader label={group.name}>
+							<FoldableHeader label="Тестовые платы" lvl={2}>
+								{data[group.name] ? (
+									<FormContextProvider
+										defaultPrototype={{ parentGroup: { name: group.name } }}
+										afterSubmit={fetchView}
+										parentNames={formNames}
+										preprocessPrototype={preprocessPrototype}
+										currentWS={currentWS}
+									>
+										<DataView
+											data={data[group.name]}
+											kind="Signal"
+											label={`сигналы группы ${group.name}`}
+										/>
+									</FormContextProvider>
+								) : (
+									pollingError && (
+										<p className={headerStyles.warning}>
+											Ошибка: {pollingError.message}
+										</p>
+									)
+								)}
+							</FoldableHeader>
 
-						<FoldableGroupHeader name={group.name} sul={true}>
-							{sulData[group.name] ? (
-								<FormContextProvider
-									defaultPrototype={{ parentGroup: { name: group.name } }}
-									afterSubmit={fetchView}
-									parentNames={formNames}
-									preprocessPrototype={preprocessPrototype}
-									currentWS={currentWS}
-								>
-									<DataView
-										data={sulData[group.name]}
-										kind="SulSignal"
-										label={`сигналы СУЛ группы ${group.name}`}
-										prototype={{ parentGroup: { name: group.name } }}
-									/>
-								</FormContextProvider>
-							) : (
-								pollingError && (
-									<p className={headerStyles.warning}>
-										Ошибка: {pollingError.message}
-									</p>
-								)
-							)}
-						</FoldableGroupHeader>
+							<FoldableHeader label="Протокол" lvl="2">
+								{sulData[group.name] ? (
+									<FormContextProvider
+										defaultPrototype={{ parentGroup: { name: group.name } }}
+										afterSubmit={fetchView}
+										parentNames={formNames}
+										preprocessPrototype={preprocessPrototype}
+										currentWS={currentWS}
+									>
+										<DataView
+											data={sulData[group.name]}
+											kind="SulSignal"
+											label={`сигналы СУЛ группы ${group.name}`}
+											prototype={{ parentGroup: { name: group.name } }}
+										/>
+									</FormContextProvider>
+								) : (
+									pollingError && (
+										<p className={headerStyles.warning}>
+											Ошибка: {pollingError.message}
+										</p>
+									)
+								)}
+							</FoldableHeader>
+						</FoldableHeader>
 					</div>
 				))}
 		</>

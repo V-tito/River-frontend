@@ -37,7 +37,7 @@ const BoardList = () => {
 	return (
 		//
 		<div>
-			<h1 className={headerStyles.sectionHeader}>СУЛ:</h1>
+			<h1 className={headerStyles.h1}>СУЛ:</h1>
 			<FormContextProvider
 				defaultPrototype={{}}
 				afterSubmit={fetchView}
@@ -50,7 +50,7 @@ const BoardList = () => {
 					label="СУЛ"
 				></DataView>
 			</FormContextProvider>
-			<h1 className={headerStyles.sectionHeader}>Список тестовых плат:</h1>
+			<h1 className={headerStyles.h1}>Список тестовых плат:</h1>
 			<FormContextProvider
 				defaultPrototype={defproto}
 				afterSubmit={fetchView}

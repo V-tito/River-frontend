@@ -9,9 +9,7 @@ const CP = () => {
 	if (!currentWS?.name) return;
 	return (
 		<div>
-			<h1 className={headerStyles.sectionHeader}>
-				Редактировать панели управления:
-			</h1>
+			<h1 className={headerStyles.h1}>Редактировать панели управления:</h1>
 			<CPeditor envName={currentWS.name} setPollingError={setPollingError} />
 		</div>
 	);

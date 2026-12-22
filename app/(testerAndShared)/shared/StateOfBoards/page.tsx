@@ -42,13 +42,13 @@ const StateOfBoards = () => {
 	return (
 		//
 		<div className="flex flex-col">
-			<h1 className={headerStyles.sectionHeader}>
+			<h1 className={headerStyles.h1}>
 				Состояние тестовых плат рабочего пространства {currentWS.name}:
 			</h1>
 			<div className="w-full h-min">
 				<IndicatorsTable data={data} board={true} sul={false}></IndicatorsTable>
 			</div>
-			<h1 className={headerStyles.sectionHeader}>
+			<h1 className={headerStyles.h1}>
 				Состояние СУЛ рабочего пространства {currentWS.name}:
 			</h1>
 			<div className="w-full h-min">

@@ -1,5 +1,5 @@
 'use client';
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import styles from './navigationBar.module.css';
 import Link from 'next/link';
 import { useGlobal } from '../../GlobalState';
@@ -8,19 +8,25 @@ import navConfigs from '../../_configs/navConfigs';
 const NavigationBar = () => {
 	const { currentWS, navProfile } = useGlobal();
 	const path = usePathname();
-	const config = navConfigs[navProfile ?? 'shared'];
-	console.debug('nav config', config);
-	const sharedConf = navConfigs.shared;
-	const jointConf = {
-		common: [...sharedConf.common, ...config.common],
-		envDependent: [...config.envDependent, ...sharedConf.envDependent],
-	};
-	console.debug('nav joint conf', jointConf);
+
+	const [conf, setConf] = useState();
+	useEffect(() => {
+		const config = navConfigs[navProfile ?? 'shared'];
+		console.debug('nav config', config);
+		const sharedConf = navConfigs.shared;
+		const jointConf = {
+			common: [...sharedConf.common, ...config.common],
+			envDependent: [...config.envDependent, ...sharedConf.envDependent],
+		};
+		console.debug('nav joint conf', jointConf);
+		setConf(jointConf);
+	}, []);
+	if (!conf) return;
 	return (
 		<div className={styles.sidebar}>
 			<nav className={styles.nav}>
 				<ul>
-					{jointConf.common.map(item => (
+					{conf.common.map(item => (
 						<li
 							className={`${styles.li} ${
 								(item.link == path ||
@@ -35,7 +41,7 @@ const NavigationBar = () => {
 						</li>
 					))}
 					{currentWS != null &&
-						jointConf.envDependent.map(item => (
+						conf.envDependent.map(item => (
 							<div key={item.id}>
 								<li
 									className={`${styles.li} ${

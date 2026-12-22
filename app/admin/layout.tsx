@@ -1,5 +1,5 @@
 'use client';
-import React from 'react';
+import React, { useEffect } from 'react';
 import Sidebar from '../_components/layout/sidebar';
 import MainContainer from '../_components/layout/mainContainer';
 import AdminSidebarUtils from './_components/layout/adminSidebarUtils';
@@ -10,12 +10,14 @@ export default function AdminLayout({
 	children: React.ReactNode;
 }>) {
 	const { setNavProfile } = useGlobal();
-	setNavProfile('admin');
+	useEffect(() => {
+		setNavProfile('admin');
+	}, []);
 	const { currentWS } = useGlobal();
 	return (
 		<>
 			<Sidebar>
-				<AdminSidebarUtils currentWS={currentWS} />
+				<AdminSidebarUtils />
 			</Sidebar>
 			<MainContainer>{children}</MainContainer>
 		</>
