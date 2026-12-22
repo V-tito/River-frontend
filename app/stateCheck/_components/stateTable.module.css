@@ -14,23 +14,19 @@ box-sizing: border-box;
     background-color: var(--controlelementcolor);
     color:var(--controlelementfont);
     height:min-content
-
-
 }
 .td {
     padding: 5px; 
     border: 1px solid var(--defaultgrey); 
     overflow-wrap: anywhere;
-   
     word-break: break-all;
-
 }
 .namer{
     width:100px;
 }
-.tableGrid{
+.sigtablesAlign{
     display:flex;
-    flex-direction: row;
+    flex-direction: column;
     flex-wrap: wrap;
     gap:1rem;
 }

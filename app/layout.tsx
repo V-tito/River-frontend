@@ -4,7 +4,9 @@ import React from 'react';
 import './globals.css';
 import { GlobalProvider } from './GlobalState';
 import styles from './layout.module.css';
-
+import Sidebar from './_components/layout/sidebar';
+import MainContainer from './_components/layout/mainContainer';
+import { useGlobal } from './GlobalState';
 /*const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -29,7 +31,11 @@ export default function RootLayout({
 		<html lang="ru">
 			<body>
 				<GlobalProvider>
-					<div className={styles.wrapper}>{children}</div>
+					<div className={styles.wrapper}>
+						<Sidebar />
+
+						<MainContainer>{children}</MainContainer>
+					</div>
 				</GlobalProvider>
 			</body>
 		</html>

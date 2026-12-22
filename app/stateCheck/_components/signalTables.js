@@ -1,4 +1,4 @@
-import IndicatorsTable from '../../_components/indicatorsTable';
+import IndicatorsTable from './indicatorsTable';
 import SulSigsTable from './sulSigsTable';
 import ButtonsTable from './buttonsTable';
 import styles from '../../_components/stateTable.module.css';
@@ -21,7 +21,7 @@ const SignalTables = ({ data, group }) => {
 				</div>
 			</button>
 			{isOpen ? (
-				<div className={styles.tableGrid}>
+				<div className={styles.sigtablesAlign}>
 					<div className={styles.tableHolder}>
 						<h2 className={headerStyles.tableHeader}>Входы</h2>
 						<IndicatorsTable

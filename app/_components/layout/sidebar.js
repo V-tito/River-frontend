@@ -1,11 +1,13 @@
 'use client';
 import React from 'react';
-
+import EnvToggler from './envToggler';
 import styles from './sidebar.module.css';
 import NavigationBar from './navigationBar';
 import ErrorIndicatorBar from './errorIndicatorBar';
 import { useGlobal } from '@/app/GlobalState';
 import PropTypes from 'prop-types';
+import AdminSidebarUtils from '../_components/layout/adminSidebarUtils';
+import SetCurrentWSForm from './setCurrentWSForm';
 //import AdminSidebarUtils from '@/app/admin/(DBman)/_components/layout/adminSidebarUtils';
 
 /**
@@ -25,13 +27,19 @@ import PropTypes from 'prop-types';
  * }
  * @param {*} param0 children
  */
-const Sidebar = ({ children }) => {
-	const { pollingError, navProfile, currentWS } = useGlobal();
+const Sidebar = () => {
+	const { pollingError, navProfile, currentWS, inDBman } = useGlobal();
+	const [envName, setEnvName] = useState();
+	useEffect(() => {
+		setEnvName(currentWS == null ? 'не задано' : currentWS.name);
+	}, [currentWS]);
 	return (
 		<aside className={styles.sidebar}>
 			<NavigationBar />
-			{children}
-			<ErrorIndicatorBar err={pollingError}></ErrorIndicatorBar>
+			<EnvToggler />
+			<ErrorIndicatorBar err={pollingError} />
+			<SetCurrentWSForm />
+			{inDBman && <AdminSidebarUtils envName={envName} />}
 		</aside>
 	);
 };

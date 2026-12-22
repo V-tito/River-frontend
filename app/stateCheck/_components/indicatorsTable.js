@@ -10,7 +10,7 @@ import useGetterStateTable from 'hooks/useGetterStateTable';
  * @param {*} param0 has fields **data** (array of DBentity interfaces, signals or boards, depending on mode),
  * **board** for deciding mode and **sul** for render (determines some labels)
  */
-const IndicatorsTable = ({ data, board, sul = false }) => {
+const IndicatorsTable = ({ data, board = false, sul = false }) => {
 	const { currentWS, setPollingError, envOn } = useGlobal();
 	const dataRef = useRef([]);
 	const onRef = useRef(false);

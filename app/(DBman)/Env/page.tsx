@@ -12,7 +12,7 @@ const Schemelist = () => {
 	const fetchView = async () => {
 		setPollingError(null);
 		try {
-			const result = await getList('Scheme');
+			const result = await getList('Scheme'); //It should be scheme bc river api calls it that
 			setData(result);
 		} catch (err: unknown) {
 			if (err instanceof Error) {

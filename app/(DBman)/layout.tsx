@@ -2,7 +2,7 @@
 import React, { useEffect } from 'react';
 import Sidebar from '../_components/layout/sidebar';
 import MainContainer from '../_components/layout/mainContainer';
-import AdminSidebarUtils from './_components/layout/adminSidebarUtils';
+import AdminSidebarUtils from '../_components/layout/adminSidebarUtils';
 import { useGlobal } from '../GlobalState';
 export default function AdminLayout({
 	children,

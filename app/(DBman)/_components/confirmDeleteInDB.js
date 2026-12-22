@@ -1,7 +1,7 @@
 import React, { useContext, useState } from 'react';
 import PropTypes from 'prop-types';
 import { deleteEntity } from '@/lib/api_wrap/configAPI';
-import { useGlobal } from '../../../GlobalState';
+import { useGlobal } from '../../GlobalState';
 import ConfirmDeleteModal from '../../_components/confirmDeleteModal';
 import { formContext } from './forms/formContext';
 /**

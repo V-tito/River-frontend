@@ -1,7 +1,7 @@
 import styles from '../../_components/stateTable.module.css';
-import StateIndicator from '../../../_components/stateIndicator';
+import StateIndicator from '../../(testerAndShared)/_components/stateIndicator';
 import React, { useState, useEffect } from 'react';
-import { useGlobal } from '../../../../GlobalState';
+import { useGlobal } from '../../GlobalState';
 import PropTypes from 'prop-types';
 import { getSignalState } from '@/lib/api_wrap/protocol';
 const SulSigsTable = ({ data, group = null }) => {
