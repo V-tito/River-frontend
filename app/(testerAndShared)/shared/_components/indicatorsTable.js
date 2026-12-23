@@ -10,7 +10,8 @@ import useGetterStateTable from 'hooks/useGetterStateTable';
  * @param {*} param0 has fields **data** (array of DBentity interfaces, signals or boards, depending on mode),
  * **board** for deciding mode and **sul** for render (determines some labels)
  */
-const IndicatorsTable = ({ data, board, sul = false }) => {
+const IndicatorsTable = ({ data, board = false, sul = false }) => {
+	console.info('mounting indicators table');
 	const { currentWS, setPollingError, envOn } = useGlobal();
 	const dataRef = useRef([]);
 	const onRef = useRef(false);
@@ -31,9 +32,6 @@ const IndicatorsTable = ({ data, board, sul = false }) => {
 		resetPolling();
 	}, [data]);
 	if (loadingTable) return <p>Загрузка...</p>;
-	useEffect(() => {
-		console.debug('getterstates', getterStates);
-	}, [getterStates]);
 	return (
 		<table className={styles.table}>
 			<thead>

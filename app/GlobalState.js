@@ -20,6 +20,7 @@ export const GlobalProvider = ({ children }) => {
 	});
 	const [pollingError, setPollingError] = useState(null);
 	const [envOn, setEnvOn] = useState(null);
+	const [serverOn, setServerOn] = useState(null);
 	/**@todo make sure i only use name everywhere and change this to storing only name (it stores id now, which is a massive rudiment from early dev) */
 	const [currentWS, setCurrentWS] = useState(() => {
 		if (typeof window !== 'undefined') {

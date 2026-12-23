@@ -21,6 +21,7 @@ const StateOfSignals = () => {
 	const [error, setError] = useState<Error | null>(null);
 	useEffect(() => {
 		const fetchData = async () => {
+			setLoading(true);
 			try {
 				const response = await fetch(
 					`/api/getSignalTables/${currentWS.name}?sortedSignals=true`
@@ -60,18 +61,16 @@ const StateOfSignals = () => {
 				if (err instanceof Error) {
 					setError(err);
 				}
+				console.log('error data fetching', err);
 			} finally {
 				setLoading(false);
 			}
 		};
-
-		//fetchAll()
 		fetchData();
 	}, [currentWS]);
 
 	if (loading) return <p className={headerStyles.warning}>Загрузка...</p>;
 	if (error) return <p className={headerStyles.warning}>{error.message}</p>;
-	console.debug('data', data);
 	return (
 		<div className="flex flex-col">
 			{groups.map(group => (

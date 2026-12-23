@@ -22,6 +22,7 @@ const StateOfBoards = () => {
 			setSul(result);
 		};
 		const fetchAll = async () => {
+			setLoading(true);
 			try {
 				await fetchBoards();
 				await fetchSul();
@@ -29,6 +30,10 @@ const StateOfBoards = () => {
 				if (err instanceof Error) {
 					setError(err);
 					setPollingError(err);
+				} else {
+					const er = Error(String(err));
+					setError(er);
+					setPollingError(er);
 				}
 			} finally {
 				setLoading(false);

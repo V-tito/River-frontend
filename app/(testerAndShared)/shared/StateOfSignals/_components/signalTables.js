@@ -20,30 +20,24 @@ const SignalTables = ({ data, group }) => {
 					</h1>
 				</div>
 			</button>
-			{isOpen ? (
+			{isOpen && (
 				<div className={styles.tableGrid}>
 					<div className={styles.tableHolder}>
 						<h2 className={headerStyles.tableHeader}>Входы</h2>
-						<IndicatorsTable
-							data={data.inputs}
-							board={false}
-							group={group}
-						></IndicatorsTable>
+						<IndicatorsTable data={data.inputs} group={group} />
 					</div>
 					<div className={styles.tableHolder}>
 						<h2 className={headerStyles.tableHeader}>Выходы</h2>
-						<ButtonsTable data={data.outputs} group={group}></ButtonsTable>
+						<ButtonsTable data={data.outputs} group={group} />
 					</div>
 					<div className={styles.tableHolder}>
 						<h2 className={headerStyles.tableHeader}>Сигналы СУЛ</h2>
 						<SulSigsTable
 							data={data.sulSigs ? data.sulSigs : []}
 							group={group}
-						></SulSigsTable>
+						/>
 					</div>
 				</div>
-			) : (
-				''
 			)}
 		</div>
 	);
