@@ -27,10 +27,9 @@ const GroupList = () => {
 		fetchView();
 	}, [currentWS]);
 	if (loading) return <p className={headerStyles.warning}>Загрузка...</p>;
-	if (pollingError)
-		return (
-			<p className={headerStyles.warning}>Ошибка: {pollingError.message}</p>
-		);
+	if (pollingError && pollingError != 'ok' && pollingError != '') {
+		return <p className={headerStyles.warning}>Ошибка: {pollingError}</p>;
+	}
 
 	return (
 		<div>

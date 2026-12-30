@@ -32,7 +32,8 @@ const BoardList = () => {
 	}, [currentWS]);
 
 	if (loading) return <p>Загрузка...</p>;
-	if (pollingError) return <p>Ошибка: {pollingError.message}</p>;
+	if (pollingError && pollingError != 'ok')
+		return <p>Ошибка: {pollingError.message}</p>;
 	const defproto = { maxInputs: 32, maxOutputs: 24, protocolVersion: 1 };
 	return (
 		//

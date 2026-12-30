@@ -96,7 +96,7 @@ const SignalList = () => {
 				groups.map(group => (
 					<div key={group.id} className="w-full h-min">
 						<FoldableHeader label={group.name}>
-							<FoldableHeader label="Тестовые платы" lvl={2}>
+							<FoldableHeader label="Тестовые платы" lvl="2">
 								{data[group.name] ? (
 									<FormContextProvider
 										defaultPrototype={{ parentGroup: { name: group.name } }}

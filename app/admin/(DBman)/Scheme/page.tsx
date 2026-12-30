@@ -26,7 +26,7 @@ const Schemelist = () => {
 		fetchView();
 	}, []);
 	if (loading) return <p className={headerStyles.warning}>Загрузка...</p>;
-	if (pollingError)
+	if (pollingError && pollingError != 'ok')
 		return (
 			<p className={headerStyles.warning}>Ошибка: {pollingError.message}</p>
 		);
